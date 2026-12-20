@@ -29,7 +29,7 @@ dependencies:
   latlong2: ^0.10.1
   # Flutter bindings for the client: the connectivity monitor and the
   # emulator-aware localhost. Exact pin like every Serverpod package.
-  serverpod_flutter: 4.0.0-beta.4
+  serverpod_flutter: 4.2.0
   # On-device storage: the rider's favourites (there are no accounts), the
   # appearance setting, and route shapes cached by version.
   shared_preferences: ^2.5.3

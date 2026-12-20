@@ -80,18 +80,139 @@ export 'features/search/search_results.dart';
 export 'features/status/server_status.dart';
 export 'client.dart';
 
-class Protocol extends _isc.SerializationManager {
+class Protocol extends _isc.SerializationManager
+    implements _isc.ProtocolDeserializationProvider {
   Protocol._();
 
   factory Protocol() => _instance;
 
   static final Protocol _instance = Protocol._();
 
-  static String? getClassNameFromObjectJson(dynamic data) {
-    if (data is! Map) return null;
-    final className = data['__className__'] as String?;
-    return className;
-  }
+  @override
+  _isc.ProtocolDeserialization get deserializationMetadata =>
+      _isc.ProtocolDeserialization.cached(
+        this,
+        types: const [
+          _isc.getType<_i7jyhp0n.ArrivalsUnavailableException>,
+          _isc.getType<_iwdtqhhy.BusJourney>,
+          _isc.getType<_i6h7xqb4.NearbyArrivals>,
+          _isc.getType<_iirlq9cr.StopArrival>,
+          _isc.getType<_i9ovxn8d.StopArrivals>,
+          _isc.getType<_inyxtwot.UpcomingCall>,
+          _isc.getType<_iwawncm9.CameraList>,
+          _isc.getType<_i3dvc0i3.RouteCamera>,
+          _isc.getType<_ird23y2p.RouteCameras>,
+          _isc.getType<_iurzo3ed.TrafficCamera>,
+          _isc.getType<_irgaouay.RateLimitedException>,
+          _isc.getType<_ib6pfjtz.LineDisruption>,
+          _isc.getType<_i5k1sh9z.LineStatuses>,
+          _isc.getType<_ifcsa3b4.LiveSnapshot>,
+          _isc.getType<_icnvzn87.LiveSubscription>,
+          _isc.getType<_ihzfx5rn.LiveUpdate>,
+          _isc.getType<_i558ehkx.LiveVehicle>,
+          _isc.getType<_i8tgrr7g.LiveVehicleFlag>,
+          _isc.getType<_ipcoex3h.TooManyStreamsException>,
+          _isc.getType<_ipfk4w19.BusLine>,
+          _isc.getType<_i2dxnout.BusStop>,
+          _isc.getType<_iwnppmpa.InvalidBoundsException>,
+          _isc.getType<_i425sv4u.RouteDirection>,
+          _isc.getType<_i41f15ws.RouteShape>,
+          _isc.getType<_imxme98c.RouteStops>,
+          _isc.getType<_ifaiqgc4.StopDetail>,
+          _isc.getType<_i3k7zt88.StopLine>,
+          _isc.getType<_ism1xpku.StopSummary>,
+          _isc.getType<_iycjgh7m.StopsInBounds>,
+          _isc.getType<_i1aicigu.SearchResults>,
+          _isc.getType<_ixkulw1u.ServerStatus>,
+          _isc.getType<_i7jyhp0n.ArrivalsUnavailableException?>,
+          _isc.getType<_iwdtqhhy.BusJourney?>,
+          _isc.getType<_i6h7xqb4.NearbyArrivals?>,
+          _isc.getType<_iirlq9cr.StopArrival?>,
+          _isc.getType<_i9ovxn8d.StopArrivals?>,
+          _isc.getType<_inyxtwot.UpcomingCall?>,
+          _isc.getType<_iwawncm9.CameraList?>,
+          _isc.getType<_i3dvc0i3.RouteCamera?>,
+          _isc.getType<_ird23y2p.RouteCameras?>,
+          _isc.getType<_iurzo3ed.TrafficCamera?>,
+          _isc.getType<_irgaouay.RateLimitedException?>,
+          _isc.getType<_ib6pfjtz.LineDisruption?>,
+          _isc.getType<_i5k1sh9z.LineStatuses?>,
+          _isc.getType<_ifcsa3b4.LiveSnapshot?>,
+          _isc.getType<_icnvzn87.LiveSubscription?>,
+          _isc.getType<_ihzfx5rn.LiveUpdate?>,
+          _isc.getType<_i558ehkx.LiveVehicle?>,
+          _isc.getType<_i8tgrr7g.LiveVehicleFlag?>,
+          _isc.getType<_ipcoex3h.TooManyStreamsException?>,
+          _isc.getType<_ipfk4w19.BusLine?>,
+          _isc.getType<_i2dxnout.BusStop?>,
+          _isc.getType<_iwnppmpa.InvalidBoundsException?>,
+          _isc.getType<_i425sv4u.RouteDirection?>,
+          _isc.getType<_i41f15ws.RouteShape?>,
+          _isc.getType<_imxme98c.RouteStops?>,
+          _isc.getType<_ifaiqgc4.StopDetail?>,
+          _isc.getType<_i3k7zt88.StopLine?>,
+          _isc.getType<_ism1xpku.StopSummary?>,
+          _isc.getType<_iycjgh7m.StopsInBounds?>,
+          _isc.getType<_i1aicigu.SearchResults?>,
+          _isc.getType<_ixkulw1u.ServerStatus?>,
+          _isc.getType<List<_inyxtwot.UpcomingCall>>,
+          _isc.getType<List<_i9ovxn8d.StopArrivals?>>,
+          _isc.getType<List<_iirlq9cr.StopArrival>>,
+          _isc.getType<List<_iurzo3ed.TrafficCamera>>,
+          _isc.getType<List<_i3dvc0i3.RouteCamera>>,
+          _isc.getType<List<_ib6pfjtz.LineDisruption>>,
+          _isc.getType<List<_i558ehkx.LiveVehicle>>,
+          _isc.getType<List<String>>,
+          _isc.getType<List<String>?>,
+          _isc.getType<List<_i8tgrr7g.LiveVehicleFlag>>,
+          _isc.getType<List<double>>,
+          _isc.getType<List<_i2dxnout.BusStop>>,
+          _isc.getType<List<double?>>,
+          _isc.getType<List<_i3k7zt88.StopLine>>,
+          _isc.getType<List<_ipfk4w19.BusLine>>,
+          _isc.getType<List<_ism1xpku.StopSummary>>,
+          _isc.getType<List<String>>,
+          _isc.getType<List<_ix2offzp.BusLine>>,
+          _isc.getType<List<_i0ylt1on.StopSummary>>,
+        ],
+        modules: const [],
+        classNames: const [
+          'ArrivalsUnavailableException',
+          'BusJourney',
+          'NearbyArrivals',
+          'StopArrival',
+          'StopArrivals',
+          'UpcomingCall',
+          'CameraList',
+          'RouteCamera',
+          'RouteCameras',
+          'TrafficCamera',
+          'RateLimitedException',
+          'LineDisruption',
+          'LineStatuses',
+          'LiveSnapshot',
+          'LiveSubscription',
+          'LiveUpdate',
+          'LiveVehicle',
+          'LiveVehicleFlag',
+          'TooManyStreamsException',
+          'BusLine',
+          'BusStop',
+          'InvalidBoundsException',
+          'RouteDirection',
+          'RouteShape',
+          'RouteStops',
+          'StopDetail',
+          'StopLine',
+          'StopSummary',
+          'StopsInBounds',
+          'SearchResults',
+          'ServerStatus',
+        ],
+      );
+
+  static String? getClassNameFromObjectJson(dynamic data) =>
+      _isc.ProtocolDeserialization.readClassName(data);
 
   @override
   T deserialize<T>(
@@ -99,15 +220,15 @@ class Protocol extends _isc.SerializationManager {
     Type? t,
   ]) {
     t ??= T;
-
-    final dataClassName = getClassNameFromObjectJson(data);
+    final rawDataClassName = _isc.ProtocolDeserialization.readClassName(data);
+    final dataClassName = rawDataClassName;
     if (dataClassName != null && dataClassName != getClassNameForType(t)) {
       try {
         return deserializeByClassName({
           'className': dataClassName,
           'data': data,
         });
-      } on FormatException catch (_) {
+      } on _isc.DeserializationClassNameNotFoundException catch (_) {
         // If the className is not recognized (e.g., older client receiving
         // data with a new subtype), fall back to deserializing without the
         // className, using the expected type T.

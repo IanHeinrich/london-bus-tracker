@@ -31,8 +31,7 @@ enum LiveVehicleFlag implements _isc.SerializableModel {
   /// At least 3 fixes spanning 2 min or more, all within 15 m of each other,
   /// away from a stop and either end of the route. Clears on the first fix
   /// more than 25 m away. When it began is `LiveVehicle.stuckSince`.
-  stuck,
-  ;
+  stuck;
 
   static LiveVehicleFlag fromJson(String name) {
     switch (name) {

@@ -36,6 +36,18 @@ database:
   user: postgres
   requireSsl: false
 
+# The dart:io adapter, which every release so far has run on, rather than
+# Serverpod's default native one. Switch only after testing it in the built
+# image.
+httpAdapter: io
+
+# The pages whose browsers may open the live stream: the web app, and a local
+# web build served with `python -m http.server 8200`. Apps send no Origin and
+# are always let in. Keep it in step with APP_DOMAIN in release.yml.
+allowedOrigins:
+  - https://londonbustracker.co.uk
+  - http://localhost:8200
+
 maxRequestSize: 524288 # The maximum size of requests allowed in bytes
 
 # Console session logs stay off in production. Structured logs reach stdout

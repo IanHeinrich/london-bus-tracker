@@ -454,29 +454,21 @@ class Client extends _isc.ServerpodClientShared {
          disconnectStreamsOnLostInternetConnection:
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
-       ) {
-    arrivals = EndpointArrivals(this);
-    cameras = EndpointCameras(this);
-    lineStatus = EndpointLineStatus(this);
-    live = EndpointLive(this);
-    network = EndpointNetwork(this);
-    search = EndpointSearch(this);
-    status = EndpointStatus(this);
-  }
+       );
 
-  late final EndpointArrivals arrivals;
+  late final EndpointArrivals arrivals = EndpointArrivals(this);
 
-  late final EndpointCameras cameras;
+  late final EndpointCameras cameras = EndpointCameras(this);
 
-  late final EndpointLineStatus lineStatus;
+  late final EndpointLineStatus lineStatus = EndpointLineStatus(this);
 
-  late final EndpointLive live;
+  late final EndpointLive live = EndpointLive(this);
 
-  late final EndpointNetwork network;
+  late final EndpointNetwork network = EndpointNetwork(this);
 
-  late final EndpointSearch search;
+  late final EndpointSearch search = EndpointSearch(this);
 
-  late final EndpointStatus status;
+  late final EndpointStatus status = EndpointStatus(this);
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {

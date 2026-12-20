@@ -73,13 +73,10 @@ echo "==> Starting the database"
 "${COMPOSE[@]}" up -d --wait postgres
 
 echo "==> Applying migrations"
-# Run explicitly, and do NOT trust the exit code.
-#
-# Serverpod logs a failed migration and carries on outside development mode,
-# and the maintenance role exits 0 either way, so a broken migration yields a
-# container that exits 0 and a server that starts and answers health checks
-# against the wrong schema. The assertion below is the actual gate; this
-# command succeeding proves only that it ran.
+# Run explicitly. The maintenance role exits 1 when a migration fails, which
+# stops this script here with the old server still running. The assertion below
+# also catches a run that succeeded without reaching the version this release
+# expects, such as an image built without its newest migration.
 "${COMPOSE[@]}" run --rm migrate
 
 echo "==> Verifying the schema is at $EXPECTED"

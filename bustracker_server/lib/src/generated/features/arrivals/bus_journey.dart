@@ -82,7 +82,7 @@ abstract class BusJourney
   BusJourney copyWith({
     DateTime? serverTime,
     DateTime? predictionsAt,
-    _ixo30kpa.LiveVehicle? vehicle,
+    _ixo30kpa.LiveVehicle? vehicle = const _UndefinedBusJourney$vehicle(),
     List<_i6tvxck3.UpcomingCall>? calls,
     String? endsAt,
   });
@@ -118,6 +118,11 @@ abstract class BusJourney
 
 class _Undefined {}
 
+class _UndefinedBusJourney$vehicle extends _is.UndefinedSentinel
+    implements _ixo30kpa.LiveVehicle {
+  const _UndefinedBusJourney$vehicle();
+}
+
 class _BusJourneyImpl extends BusJourney {
   _BusJourneyImpl({
     required DateTime serverTime,
@@ -140,16 +145,16 @@ class _BusJourneyImpl extends BusJourney {
   BusJourney copyWith({
     DateTime? serverTime,
     DateTime? predictionsAt,
-    Object? vehicle = _Undefined,
+    _ixo30kpa.LiveVehicle? vehicle = const _UndefinedBusJourney$vehicle(),
     List<_i6tvxck3.UpcomingCall>? calls,
     Object? endsAt = _Undefined,
   }) {
     return BusJourney(
       serverTime: serverTime ?? this.serverTime,
       predictionsAt: predictionsAt ?? this.predictionsAt,
-      vehicle: vehicle is _ixo30kpa.LiveVehicle?
-          ? vehicle
-          : this.vehicle?.copyWith(),
+      vehicle: vehicle is _is.UndefinedSentinel
+          ? this.vehicle?.copyWith()
+          : vehicle,
       calls: calls ?? this.calls.map((e0) => e0.copyWith()).toList(),
       endsAt: endsAt is String? ? endsAt : this.endsAt,
     );

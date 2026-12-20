@@ -117,10 +117,8 @@ services:
   # One-shot. Applies pending migrations and exits.
   #
   # Run EXPLICITLY by deploy.sh, never wired up with
-  # `depends_on: service_completed_successfully` -- Serverpod exits 0 here even
-  # when a migration failed (it only throws in development mode), so this
-  # container's exit code cannot be used as a gate. The real gate is the
-  # assertion deploy.sh runs against serverpod_migrations afterwards.
+  # `depends_on: service_completed_successfully`, so that deploy.sh can check
+  # serverpod_migrations before it replaces the server.
   migrate:
     <<: [*server_image, *logging]
     restart: "no"

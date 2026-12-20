@@ -263,7 +263,8 @@ class LiveService with ListenableServiceMixin {
   }
 
   /// Ends any stream and pending retry, and closes the client's streaming
-  /// connection, which the beta otherwise leaks.
+  /// connection, so the next stream never starts on a socket that died while
+  /// the app was hidden.
   void _disconnect() {
     _retry?.cancel();
     _retry = null;

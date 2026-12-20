@@ -15,8 +15,7 @@ import 'package:serverpod_client/serverpod_client.dart' as _isc;
 /// Which way along a route a shape runs, as TfL names it.
 enum RouteDirection implements _isc.SerializableModel {
   outbound,
-  inbound,
-  ;
+  inbound;
 
   static RouteDirection fromJson(String name) {
     switch (name) {

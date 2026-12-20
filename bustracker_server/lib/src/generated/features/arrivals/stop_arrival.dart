@@ -133,7 +133,7 @@ abstract class StopArrival
     DateTime? expectedArrival,
     DateTime? earliest,
     DateTime? latest,
-    _ixo30kpa.LiveVehicle? vehicle,
+    _ixo30kpa.LiveVehicle? vehicle = const _UndefinedStopArrival$vehicle(),
     int? stopsAway,
     double? metresAway,
   });
@@ -183,6 +183,11 @@ abstract class StopArrival
 
 class _Undefined {}
 
+class _UndefinedStopArrival$vehicle extends _is.UndefinedSentinel
+    implements _ixo30kpa.LiveVehicle {
+  const _UndefinedStopArrival$vehicle();
+}
+
 class _StopArrivalImpl extends StopArrival {
   _StopArrivalImpl({
     required String lineId,
@@ -226,7 +231,7 @@ class _StopArrivalImpl extends StopArrival {
     DateTime? expectedArrival,
     DateTime? earliest,
     DateTime? latest,
-    Object? vehicle = _Undefined,
+    _ixo30kpa.LiveVehicle? vehicle = const _UndefinedStopArrival$vehicle(),
     Object? stopsAway = _Undefined,
     Object? metresAway = _Undefined,
   }) {
@@ -242,9 +247,9 @@ class _StopArrivalImpl extends StopArrival {
       expectedArrival: expectedArrival ?? this.expectedArrival,
       earliest: earliest ?? this.earliest,
       latest: latest ?? this.latest,
-      vehicle: vehicle is _ixo30kpa.LiveVehicle?
-          ? vehicle
-          : this.vehicle?.copyWith(),
+      vehicle: vehicle is _is.UndefinedSentinel
+          ? this.vehicle?.copyWith()
+          : vehicle,
       stopsAway: stopsAway is int? ? stopsAway : this.stopsAway,
       metresAway: metresAway is double? ? metresAway : this.metresAway,
     );

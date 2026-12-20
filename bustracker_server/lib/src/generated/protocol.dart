@@ -82,14 +82,146 @@ export 'features/network/stops_in_bounds.dart';
 export 'features/search/search_results.dart';
 export 'features/status/server_status.dart';
 
-class Protocol extends _is.DatabaseSerializationManager {
+class Protocol extends _is.DatabaseSerializationManager
+    implements _is.DatabaseProtocolDeserializationProvider {
   Protocol._();
 
   factory Protocol() => _instance;
 
   static final Protocol _instance = Protocol._();
 
+  @override
+  _is.ProtocolDeserialization get deserializationMetadata =>
+      _is.ProtocolDeserialization.cached(
+        this,
+        types: const [
+          _is.getType<_i7jyhp0n.ArrivalsUnavailableException>,
+          _is.getType<_iwdtqhhy.BusJourney>,
+          _is.getType<_i6h7xqb4.NearbyArrivals>,
+          _is.getType<_iirlq9cr.StopArrival>,
+          _is.getType<_i9ovxn8d.StopArrivals>,
+          _is.getType<_inyxtwot.UpcomingCall>,
+          _is.getType<_iwawncm9.CameraList>,
+          _is.getType<_i3dvc0i3.RouteCamera>,
+          _is.getType<_ird23y2p.RouteCameras>,
+          _is.getType<_iurzo3ed.TrafficCamera>,
+          _is.getType<_irgaouay.RateLimitedException>,
+          _is.getType<_ib6pfjtz.LineDisruption>,
+          _is.getType<_i5k1sh9z.LineStatuses>,
+          _is.getType<_iyhghvh7.LivePollerLease>,
+          _is.getType<_ifcsa3b4.LiveSnapshot>,
+          _is.getType<_icnvzn87.LiveSubscription>,
+          _is.getType<_ihzfx5rn.LiveUpdate>,
+          _is.getType<_i558ehkx.LiveVehicle>,
+          _is.getType<_i8tgrr7g.LiveVehicleFlag>,
+          _is.getType<_ipcoex3h.TooManyStreamsException>,
+          _is.getType<_ipfk4w19.BusLine>,
+          _is.getType<_i2dxnout.BusStop>,
+          _is.getType<_iwnppmpa.InvalidBoundsException>,
+          _is.getType<_i425sv4u.RouteDirection>,
+          _is.getType<_i41f15ws.RouteShape>,
+          _is.getType<_imxme98c.RouteStops>,
+          _is.getType<_ifaiqgc4.StopDetail>,
+          _is.getType<_i3k7zt88.StopLine>,
+          _is.getType<_ism1xpku.StopSummary>,
+          _is.getType<_iycjgh7m.StopsInBounds>,
+          _is.getType<_i1aicigu.SearchResults>,
+          _is.getType<_ixkulw1u.ServerStatus>,
+          _is.getType<_i7jyhp0n.ArrivalsUnavailableException?>,
+          _is.getType<_iwdtqhhy.BusJourney?>,
+          _is.getType<_i6h7xqb4.NearbyArrivals?>,
+          _is.getType<_iirlq9cr.StopArrival?>,
+          _is.getType<_i9ovxn8d.StopArrivals?>,
+          _is.getType<_inyxtwot.UpcomingCall?>,
+          _is.getType<_iwawncm9.CameraList?>,
+          _is.getType<_i3dvc0i3.RouteCamera?>,
+          _is.getType<_ird23y2p.RouteCameras?>,
+          _is.getType<_iurzo3ed.TrafficCamera?>,
+          _is.getType<_irgaouay.RateLimitedException?>,
+          _is.getType<_ib6pfjtz.LineDisruption?>,
+          _is.getType<_i5k1sh9z.LineStatuses?>,
+          _is.getType<_iyhghvh7.LivePollerLease?>,
+          _is.getType<_ifcsa3b4.LiveSnapshot?>,
+          _is.getType<_icnvzn87.LiveSubscription?>,
+          _is.getType<_ihzfx5rn.LiveUpdate?>,
+          _is.getType<_i558ehkx.LiveVehicle?>,
+          _is.getType<_i8tgrr7g.LiveVehicleFlag?>,
+          _is.getType<_ipcoex3h.TooManyStreamsException?>,
+          _is.getType<_ipfk4w19.BusLine?>,
+          _is.getType<_i2dxnout.BusStop?>,
+          _is.getType<_iwnppmpa.InvalidBoundsException?>,
+          _is.getType<_i425sv4u.RouteDirection?>,
+          _is.getType<_i41f15ws.RouteShape?>,
+          _is.getType<_imxme98c.RouteStops?>,
+          _is.getType<_ifaiqgc4.StopDetail?>,
+          _is.getType<_i3k7zt88.StopLine?>,
+          _is.getType<_ism1xpku.StopSummary?>,
+          _is.getType<_iycjgh7m.StopsInBounds?>,
+          _is.getType<_i1aicigu.SearchResults?>,
+          _is.getType<_ixkulw1u.ServerStatus?>,
+          _is.getType<List<_inyxtwot.UpcomingCall>>,
+          _is.getType<List<_i9ovxn8d.StopArrivals?>>,
+          _is.getType<List<_iirlq9cr.StopArrival>>,
+          _is.getType<List<_iurzo3ed.TrafficCamera>>,
+          _is.getType<List<_i3dvc0i3.RouteCamera>>,
+          _is.getType<List<_ib6pfjtz.LineDisruption>>,
+          _is.getType<List<_i558ehkx.LiveVehicle>>,
+          _is.getType<List<String>>,
+          _is.getType<List<String>?>,
+          _is.getType<List<_i8tgrr7g.LiveVehicleFlag>>,
+          _is.getType<List<double>>,
+          _is.getType<List<_i2dxnout.BusStop>>,
+          _is.getType<List<double?>>,
+          _is.getType<List<_i3k7zt88.StopLine>>,
+          _is.getType<List<_ipfk4w19.BusLine>>,
+          _is.getType<List<_ism1xpku.StopSummary>>,
+          _is.getType<List<String>>,
+          _is.getType<List<_inx8v3xs.BusLine>>,
+          _is.getType<List<_i72zeeic.StopSummary>>,
+        ],
+        modules: const [_isp.Protocol.new],
+        classNames: const [
+          'ArrivalsUnavailableException',
+          'BusJourney',
+          'NearbyArrivals',
+          'StopArrival',
+          'StopArrivals',
+          'UpcomingCall',
+          'CameraList',
+          'RouteCamera',
+          'RouteCameras',
+          'TrafficCamera',
+          'RateLimitedException',
+          'LineDisruption',
+          'LineStatuses',
+          'LivePollerLease',
+          'LiveSnapshot',
+          'LiveSubscription',
+          'LiveUpdate',
+          'LiveVehicle',
+          'LiveVehicleFlag',
+          'TooManyStreamsException',
+          'BusLine',
+          'BusStop',
+          'InvalidBoundsException',
+          'RouteDirection',
+          'RouteShape',
+          'RouteStops',
+          'StopDetail',
+          'StopLine',
+          'StopSummary',
+          'StopsInBounds',
+          'SearchResults',
+          'ServerStatus',
+        ],
+      );
+
   static List<_isp.TableDefinition> get targetTableDefinitions => [
+    ..._ownTableDefinitions,
+    ..._isp.Protocol.targetTableDefinitions,
+  ];
+
+  static List<_isp.TableDefinition> get _ownTableDefinitions => [
     _isp.TableDefinition(
       name: 'bus_line',
       dartName: 'BusLine',
@@ -462,14 +594,10 @@ class Protocol extends _is.DatabaseSerializationManager {
       ],
       managed: true,
     ),
-    ..._isp.Protocol.targetTableDefinitions,
   ];
 
-  static String? getClassNameFromObjectJson(dynamic data) {
-    if (data is! Map) return null;
-    final className = data['__className__'] as String?;
-    return className;
-  }
+  static String? getClassNameFromObjectJson(dynamic data) =>
+      _is.ProtocolDeserialization.readClassName(data);
 
   @override
   T deserialize<T>(
@@ -477,15 +605,15 @@ class Protocol extends _is.DatabaseSerializationManager {
     Type? t,
   ]) {
     t ??= T;
-
-    final dataClassName = getClassNameFromObjectJson(data);
+    final rawDataClassName = _is.ProtocolDeserialization.readClassName(data);
+    final dataClassName = rawDataClassName;
     if (dataClassName != null && dataClassName != getClassNameForType(t)) {
       try {
         return deserializeByClassName({
           'className': dataClassName,
           'data': data,
         });
-      } on FormatException catch (_) {
+      } on _is.DeserializationClassNameNotFoundException catch (_) {
         // If the className is not recognized (e.g., older client receiving
         // data with a new subtype), fall back to deserializing without the
         // className, using the expected type T.
@@ -807,9 +935,16 @@ class Protocol extends _is.DatabaseSerializationManager {
               .toList()
           as T;
     }
-    try {
-      return _isp.Protocol().deserialize<T>(data, t);
-    } on _is.DeserializationTypeNotFoundException catch (_) {}
+    final modules = deserializationMetadata.modulesForDeserialization(
+      t,
+      className: rawDataClassName,
+    );
+    for (final module in modules) {
+      try {
+        return module.deserialize<T>(data, t);
+      } on _is.DeserializationTypeNotFoundException catch (_) {}
+    }
+
     return super.deserialize<T>(data, t);
   }
 
@@ -1036,8 +1171,10 @@ class Protocol extends _is.DatabaseSerializationManager {
       return deserialize<_ixkulw1u.ServerStatus>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
-      data['className'] = dataClassName.substring(10);
-      return _isp.Protocol().deserializeByClassName(data);
+      return _isp.Protocol().deserializeByClassName({
+        ...data,
+        'className': dataClassName.substring(10),
+      });
     }
     return super.deserializeByClassName(data);
   }
@@ -1068,6 +1205,9 @@ class Protocol extends _is.DatabaseSerializationManager {
   @override
   List<_isp.TableDefinition> getTargetTableDefinitions() =>
       targetTableDefinitions;
+
+  @override
+  List<_isp.TableDefinition> getOwnTableDefinitions() => _ownTableDefinitions;
 
   @override
   String getModuleName() => 'bustracker';

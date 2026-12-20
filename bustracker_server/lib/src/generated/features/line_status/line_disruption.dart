@@ -82,8 +82,8 @@ abstract class LineDisruption
     String? severity,
     String? reason,
     bool? diverted,
-    DateTime? validFrom,
-    DateTime? validTo,
+    DateTime? validFrom = const _is.$UndefinedDateTime(),
+    DateTime? validTo = const _is.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -150,8 +150,8 @@ class _LineDisruptionImpl extends LineDisruption {
     String? severity,
     Object? reason = _Undefined,
     bool? diverted,
-    Object? validFrom = _Undefined,
-    Object? validTo = _Undefined,
+    DateTime? validFrom = const _is.$UndefinedDateTime(),
+    DateTime? validTo = const _is.$UndefinedDateTime(),
   }) {
     return LineDisruption(
       lineId: lineId ?? this.lineId,
@@ -159,8 +159,10 @@ class _LineDisruptionImpl extends LineDisruption {
       severity: severity ?? this.severity,
       reason: reason is String? ? reason : this.reason,
       diverted: diverted ?? this.diverted,
-      validFrom: validFrom is DateTime? ? validFrom : this.validFrom,
-      validTo: validTo is DateTime? ? validTo : this.validTo,
+      validFrom: validFrom is _is.UndefinedSentinel
+          ? this.validFrom
+          : validFrom,
+      validTo: validTo is _is.UndefinedSentinel ? this.validTo : validTo,
     );
   }
 }

@@ -90,9 +90,8 @@ The script is safe to run again with the same arguments.
    target). Empty on a first deploy, or when the run repeats the running tag.
 2. Pulls the images.
 3. Starts Postgres and waits for its healthcheck.
-4. Runs `migrate` explicitly, beside the old server, which keeps serving. Its
-   exit code is **not** trusted: outside development mode Serverpod logs a
-   failed migration and carries on, so a broken migration looks like success.
+4. Runs `migrate` explicitly, beside the old server, which keeps serving. A
+   failed migration exits 1, which stops the script here.
 5. **The gate:** reads `serverpod_migrations` for the module and aborts, with
    the server not started, unless the version equals the expected migration.
    At this point nothing has been replaced, so a gate failure leaves the old
@@ -214,10 +213,11 @@ together.
   WebAssembly, the API over https and wss, `fonts.gstatic.com` (Flutter's
   fallback fonts) and traffic-camera clips from the media host; plus
   `nosniff`, a referrer policy, and location allowed for this site only.
-- **The live feed:** relic under Serverpod 4.0.0-beta.4 refuses a WebSocket
-  whose Origin is another host, so the API's Caddy block drops the Origin
-  header for the web app's address and `http://localhost:8200` (a local web
-  build). Other sites keep their Origin and are refused.
+- **The live feed:** the server lets a browser open the stream only from the
+  sites in `allowedOrigins` (`bustracker_server/config/production.yaml`): the
+  web app's address and `http://localhost:8200` (a local web build). The
+  Android app sends no Origin and is always let in. The API's Caddy block also
+  drops the Origin for those two, which releases before Serverpod 4.2 need.
 - **Rolling back the pages:** switch the link by hand, as `deploy`. The five
   newest builds are kept for this:
   `ln -sfn <tag> /opt/bustracker/web/current.new && mv -T /opt/bustracker/web/current.new /opt/bustracker/web/current`.

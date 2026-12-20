@@ -3,8 +3,7 @@
 The Serverpod server for London Bus Tracker: endpoints, `.spy.yaml` models and
 migrations, grouped by feature under `lib/src/features/`.
 
-The databases come from Docker, because the embedded PostgreSQL is broken in
-this Serverpod beta. Both bind to loopback only: `postgres` on 8190 for
+The databases come from Docker. Both bind to loopback only: `postgres` on 8190 for
 development and `postgres_test` on 9190 for tests. Run everything from this
 directory.
 

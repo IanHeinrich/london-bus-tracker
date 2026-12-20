@@ -28,10 +28,8 @@ database:
   port: 9190
   name: bustracker_test
   user: postgres
-  # No `dataPath` on purpose, so this uses the postgres_test service in
-  # docker-compose.yaml rather than an embedded PostgreSQL. Serverpod
-  # 4.0.0-beta.4's embedded path fails `dart test` on both Windows and Linux
-  # CI. Restore this line once that is fixed upstream.
+  # No `dataPath`, so this uses the postgres_test service in
+  # docker-compose.yaml and not Serverpod's embedded PostgreSQL.
   # Lowered from the default of 10 because `dart test` runs suite files in
   # parallel and every `withServerpod` suite boots a pod with a pool of its
   # own. Ten or more suites at ten connections each runs into a stock
@@ -40,6 +38,10 @@ database:
   # a suite that runs one test at a time needs.
   maxConnectionCount: 4
 
+# The dart:io adapter, which every release so far has run on, rather than
+# Serverpod's default native one. Switch only after testing it in the built
+# image.
+httpAdapter: io
 
 sessionLogs:
   persistentEnabled: true

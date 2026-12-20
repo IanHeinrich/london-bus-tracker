@@ -28,11 +28,15 @@ database:
   port: 8190
   name: bustracker
   user: postgres
-  # No `dataPath` on purpose: the embedded PostgreSQL is broken in this beta on
-  # both Windows and Linux so
-  # development uses the `postgres` service from docker-compose.yaml, like
-  # test.yaml does. `docker compose up -d postgres` before `serverpod start`.
+  # No `dataPath`, so development uses the `postgres` service from
+  # docker-compose.yaml, like test.yaml does, and not Serverpod's embedded
+  # PostgreSQL. `docker compose up -d postgres` before `serverpod start`.
 
+
+# The dart:io adapter, which every release so far has run on, rather than
+# Serverpod's default native one. Switch only after testing it in the built
+# image.
+httpAdapter: io
 
 maxRequestSize: 524288 # The maximum size of requests allowed in bytes
 

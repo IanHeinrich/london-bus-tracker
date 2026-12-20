@@ -138,7 +138,7 @@ abstract class LiveVehicle
     List<_iw65cmk0.LiveVehicleFlag>? flags,
     String? destination,
     String? endsAt,
-    DateTime? stuckSince,
+    DateTime? stuckSince = const _is.$UndefinedDateTime(),
   });
   @override
   Map<String, dynamic> toJson() {
@@ -236,7 +236,7 @@ class _LiveVehicleImpl extends LiveVehicle {
     List<_iw65cmk0.LiveVehicleFlag>? flags,
     Object? destination = _Undefined,
     Object? endsAt = _Undefined,
-    Object? stuckSince = _Undefined,
+    DateTime? stuckSince = const _is.$UndefinedDateTime(),
   }) {
     return LiveVehicle(
       plate: plate ?? this.plate,
@@ -253,7 +253,9 @@ class _LiveVehicleImpl extends LiveVehicle {
       flags: flags ?? this.flags.map((e0) => e0).toList(),
       destination: destination is String? ? destination : this.destination,
       endsAt: endsAt is String? ? endsAt : this.endsAt,
-      stuckSince: stuckSince is DateTime? ? stuckSince : this.stuckSince,
+      stuckSince: stuckSince is _is.UndefinedSentinel
+          ? this.stuckSince
+          : stuckSince,
     );
   }
 }

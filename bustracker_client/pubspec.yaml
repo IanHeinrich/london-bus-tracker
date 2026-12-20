@@ -8,4 +8,4 @@ resolution: workspace
 
 dependencies:
   # The Serverpod client runtime the generated protocol is built on.
-  serverpod_client: 4.0.0-beta.4
+  serverpod_client: 4.2.0

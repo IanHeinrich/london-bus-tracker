@@ -6,7 +6,7 @@ minor, with the same proxy rules and no TLS, in front of the dev server.
 
 ## What streaming uses
 
-In Serverpod 4.0.0-beta.4 every streaming method, whichever endpoint it is on,
+In Serverpod 4.2.0 every streaming method, whichever endpoint it is on,
 is multiplexed over one WebSocket at **`GET /v1/websocket`** on the API server
 (port 8080). The server registers the route in `serverpod/lib/src/server/server.dart`
 and the client builds the URL in `serverpod_client`'s `serverpod_client_shared.dart`

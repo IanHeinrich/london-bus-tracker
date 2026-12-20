@@ -8,9 +8,9 @@ resolution: workspace
 
 dependencies:
   # The server framework: endpoints, models, migrations and the database.
-  # Pinned exactly, because this is a beta and every
-  # serverpod_* package must move in lockstep with the CLI that generates code.
-  serverpod: 4.0.0-beta.4
+  # Pinned exactly: every serverpod_* package must move in lockstep with the
+  # CLI that generates code.
+  serverpod: 4.2.0
   # Structured logging (bin/main.dart): each log goes to Serverpod Insights
   # and as one JSON line to stdout, with secret-bearing keys redacted before
   # either sink sees them. 0.5.1 and later accept serverpod 4.x.
@@ -38,7 +38,7 @@ dev_dependencies:
   # The recommended lint set analysis_options.yaml includes.
   lints: '>=3.0.0 <7.0.0'
   # `withServerpod` and the generated test tools the integration tests use.
-  serverpod_test: 4.0.0-beta.4
+  serverpod_test: 4.2.0
   # The test runner.
   test: ^1.25.5
 

@@ -7,11 +7,11 @@
 | Flutter | 3.47.0 | Pinned in `.fvmrc` at the repo root. Use FVM or install that version |
 | Dart | the one bundled with Flutter | |
 | Docker | any recent | Docker Desktop on Windows and macOS. Runs the dev and test Postgres |
-| Serverpod CLI | **4.0.0-beta.4, exactly** | Must match the package pins |
+| Serverpod CLI | **4.2.0, exactly** | Must match the package pins |
 | Stacked CLI | latest | For creating views and services in `bustracker_flutter` |
 
 ```bash
-dart pub global activate serverpod_cli 4.0.0-beta.4
+dart pub global activate serverpod_cli 4.2.0
 dart pub global activate stacked_cli
 ```
 

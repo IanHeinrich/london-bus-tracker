@@ -94,7 +94,7 @@ abstract class LiveSubscription
     double? maxLat,
     double? maxLon,
     double? zoom,
-    List<String>? lineIds,
+    List<String>? lineIds = const _isc.$UndefinedList<String>(),
     String? lineId,
     String? focusedPlate,
   });
@@ -167,7 +167,7 @@ class _LiveSubscriptionImpl extends LiveSubscription {
     double? maxLat,
     double? maxLon,
     double? zoom,
-    Object? lineIds = _Undefined,
+    List<String>? lineIds = const _isc.$UndefinedList<String>(),
     Object? lineId = _Undefined,
     Object? focusedPlate = _Undefined,
   }) {
@@ -177,9 +177,9 @@ class _LiveSubscriptionImpl extends LiveSubscription {
       maxLat: maxLat ?? this.maxLat,
       maxLon: maxLon ?? this.maxLon,
       zoom: zoom ?? this.zoom,
-      lineIds: lineIds is List<String>?
-          ? lineIds
-          : this.lineIds?.map((e0) => e0).toList(),
+      lineIds: lineIds is _isc.UndefinedSentinel
+          ? this.lineIds?.map((e0) => e0).toList()
+          : lineIds,
       lineId: lineId is String? ? lineId : this.lineId,
       focusedPlate: focusedPlate is String? ? focusedPlate : this.focusedPlate,
     );
