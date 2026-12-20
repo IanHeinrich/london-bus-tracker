@@ -1,0 +1,18 @@
+{
+ "flowSegmentData": {
+  "frc": "FRC2",
+  "currentSpeed": 14,
+  "freeFlowSpeed": 29,
+  "currentTravelTime": 51,
+  "freeFlowTravelTime": 25,
+  "confidence": 0.93,
+  "roadClosure": false,
+  "coordinates": {
+   "coordinate": [
+    {"latitude": 51.526412, "longitude": -0.133712},
+    {"latitude": 51.526528, "longitude": -0.133201}
+   ]
+  },
+  "@version": "traffic-service-flow 1.0.120"
+ }
+}

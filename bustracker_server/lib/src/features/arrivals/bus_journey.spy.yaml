@@ -1,0 +1,20 @@
+### Where one bus is and the stops it is predicted at, for the bus card.
+class: BusJourney
+fields:
+  ### The server's clock in UTC when the answer was built. Count the
+  ### vehicle's GPS age as this less its `recordedAt`.
+  serverTime: DateTime
+  ### When the predictions were fetched from TfL. Well over 30 s before
+  ### [serverTime] only when TfL could not be reached and the last answer
+  ### was served instead.
+  predictionsAt: DateTime
+  ### The bus's live position, or null when the feed has no recent fix for
+  ### this plate.
+  vehicle: LiveVehicle?
+  ### The stops ahead on the bus's current trip, in calling order. Empty
+  ### when TfL predicts the bus nowhere.
+  calls: List<UpcomingCall>
+  ### The name of the stop where the trip ends, when it ends early: from
+  ### the live feed (`LiveVehicle.endsAt`) or, failing that, from the trip's
+  ### predictions stopping well short of the end of its route.
+  endsAt: String?

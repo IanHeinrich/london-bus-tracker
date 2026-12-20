@@ -1,0 +1,5 @@
+### Arrival predictions could not be fetched and none recent enough were
+### held to serve instead. Try again shortly.
+exception: ArrivalsUnavailableException
+fields:
+  message: String

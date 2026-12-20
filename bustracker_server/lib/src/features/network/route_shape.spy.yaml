@@ -1,0 +1,27 @@
+### The drawn line and ordered stops of one line in one direction.
+###
+### For a branching route this holds the longest branch only.
+class: RouteShape
+table: route_shape
+fields:
+  lineId: String
+  direction: RouteDirection
+  ### The polyline flattened as [lat, lon, lat, lon, ...], in travel order.
+  points: List<double>
+  ### NaPTAN ids of the stops in calling order.
+  stopNaptanIds: List<String>
+  ### A hash of [points] and [stopNaptanIds]. The app caches a shape by it
+  ### and sends it back as `knownVersion`.
+  version: String
+  ### When the shape last changed. A refresh that finds nothing new leaves it.
+  updatedAt: DateTime
+  ### NaPTAN ids of the last stop of each of the line's scheduled (`Regular`)
+  ### routes in this direction, the stored branch's included. A bus whose
+  ### trip ends at one runs a timetabled short route, so is not ending early.
+  ### Not part of [version], so filling it leaves the app's cached copy
+  ### current. Null on a row no refresh has filled since the field was added.
+  terminusNaptanIds: List<String>?, scope=serverOnly
+indexes:
+  route_shape_line_direction_idx:
+    fields: lineId, direction
+    unique: true

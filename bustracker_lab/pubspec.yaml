@@ -1,0 +1,25 @@
+name: bustracker_lab
+description: Records the bus feeds, and backtests and load tests against them. Never shipped.
+publish_to: none
+
+environment:
+  sdk: '^3.10.3'
+
+resolution: workspace
+
+dependencies:
+  # Argument parsing for the lab command line.
+  args: ^2.7.0
+  # The shipping geometry and estimators, so backtests score the real code.
+  bustracker_core:
+    path: ../bustracker_core
+  # The generated Serverpod client, for the streaming smoke client that checks
+  # live updates end to end (directly and through Caddy).
+  bustracker_client:
+    path: ../bustracker_client
+
+dev_dependencies:
+  # Lint rules referenced by analysis_options.yaml.
+  lints: '>=3.0.0 <7.0.0'
+  # The backtest regression test (test/backtest_regression_test.dart).
+  test: ^1.25.5

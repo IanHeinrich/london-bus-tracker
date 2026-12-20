@@ -1,0 +1,26 @@
+# The build context is the repo root (see bustracker_server/Dockerfile).
+# Allowlist rather than blocklist, so a new top-level directory can't bloat the
+# context or leak into a layer. A new workspace member the server depends on
+# must be allowed here as well as copied in the Dockerfile.
+
+*
+!pubspec.yaml
+!pubspec.lock
+!bustracker_core
+!bustracker_server
+
+# Re-exclude what lives inside the allowed packages but has no place in an image.
+bustracker_server/.dart_tool
+bustracker_server/.serverpod
+bustracker_server/build
+bustracker_server/pubspec_overrides.yaml
+bustracker_server/test
+bustracker_server/docker-compose.yaml
+bustracker_server/*.md
+bustracker_core/.dart_tool
+bustracker_core/pubspec_overrides.yaml
+bustracker_core/test
+bustracker_core/*.md
+
+# Git-ignored already; listed so a stray local copy can never reach a layer.
+bustracker_server/config/passwords.yaml

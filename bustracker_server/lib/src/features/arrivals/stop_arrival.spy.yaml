@@ -1,0 +1,34 @@
+### One bus predicted at a stop.
+class: StopArrival
+fields:
+  ### The network line id, e.g. `73` or `n73`, as in `BusLine.lineId`.
+  lineId: String
+  ### The public route name, e.g. `73` or `N73`.
+  lineName: String
+  ### Which way the trip runs, when the prediction says.
+  direction: RouteDirection?
+  ### The trip's destination as TfL shows it.
+  destination: String
+  ### The registration plate, e.g. `LTZ1521`.
+  plate: String
+  ### TfL's trip id. With [plate] it identifies the row: at a turnaround one
+  ### bus can be predicted at a stop for two trips.
+  tripId: String
+  ### TfL's own prediction.
+  expectedArrival: DateTime
+  ### The range the bus is likely to arrive in, skewed late and wider for
+  ### an older prediction. [earliest] is never before the answer's
+  ### `serverTime`.
+  earliest: DateTime
+  latest: DateTime
+  ### The bus's live position, or null when the feed has no recent fix for
+  ### this plate ("No live GPS").
+  vehicle: LiveVehicle?
+  ### How many stops the bus has still to reach, this one included: 1 when
+  ### this is its next stop, 0 when the bus is at it (within 30 m either
+  ### side). Null without a live position on this line, or when the stop is
+  ### not ahead of the bus on its matched route as stored.
+  stopsAway: int?
+  ### Metres along the route from the bus to this stop, 0 when the bus is
+  ### at it. Null exactly when [stopsAway] is.
+  metresAway: double?

@@ -1,0 +1,7 @@
+### A call or live stream refused because this client has asked too often
+### just now, or holds too many streams open. Try again after
+### retryAfterSeconds.
+exception: RateLimitedException
+fields:
+  message: String
+  retryAfterSeconds: int

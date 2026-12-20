@@ -1,0 +1,10 @@
+### One pass of a route beside a traffic camera.
+class: RouteCamera
+fields:
+  ### As in `TrafficCamera.cameraId`.
+  cameraId: String
+  ### Metres along the route shape of the point nearest the camera. The
+  ### same measure as `LiveVehicle.s`.
+  s: double
+  ### How far the camera is from the route line there, in metres.
+  offsetMetres: double

@@ -1,0 +1,6 @@
+### Which way along a route a shape runs, as TfL names it.
+enum: RouteDirection
+serialized: byName
+values:
+  - outbound
+  - inbound

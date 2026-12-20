@@ -1,0 +1,29 @@
+### One TfL traffic camera (JamCam), as the hourly refresh last listed it.
+class: TrafficCamera
+table: traffic_camera
+fields:
+  ### TfL's id without its `JamCams_` prefix, e.g. `00001.07450`.
+  cameraId: String
+  ### TfL's name for the camera, e.g. `A406 Billet Upass E`.
+  name: String
+  ### TfL's free text for which way the camera faces, e.g.
+  ### `East Facing (Home)`, when it has any.
+  view: String?
+  lat: double
+  lon: double
+  ### Whether TfL lists the camera as working and its still is on the
+  ### JamCam bucket. Only available cameras are served.
+  available: bool
+  ### The still on TfL's JamCam bucket; null when the feed gave none there.
+  imageUrl: String?, scope=serverOnly
+  ### The 10 s clip on TfL's JamCam bucket; null when the feed gave none
+  ### there.
+  videoUrl: String?, scope=serverOnly
+  ### When the row last changed. A refresh that finds nothing new leaves it.
+  updatedAt: DateTime
+indexes:
+  traffic_camera_camera_id_idx:
+    fields: cameraId
+    unique: true
+  traffic_camera_lat_lon_idx:
+    fields: lat, lon

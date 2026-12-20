@@ -1,0 +1,14 @@
+### What the server reports about itself. Deliberately carries no feed data
+### and nothing about the caller: it exists so the app can tell "server
+### unreachable" from "server broken".
+class: ServerStatus
+
+fields:
+  ### The server's own clock in UTC, so a client can spot a large skew.
+  serverTime: DateTime
+  ### The run mode the server was started in: development, test, staging or
+  ### production.
+  runMode: String
+  ### The server build's version: the release tag, or `dev` outside a
+  ### release image.
+  version: String

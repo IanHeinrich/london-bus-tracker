@@ -1,0 +1,22 @@
+[
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadCorridor, Tfl.Api.Presentation.Entities",
+  "id": "a1",
+  "displayName": "A1",
+  "statusSeverity": "Good",
+  "statusSeverityDescription": "No Exceptional Delays",
+  "bounds": "[[-0.25616,51.5319],[-0.10234,51.6562]]",
+  "envelope": "[[-0.25616,51.5319],[-0.25616,51.6562],[-0.10234,51.6562],[-0.10234,51.5319],[-0.25616,51.5319]]",
+  "url": "/Road/a1"
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadCorridor, Tfl.Api.Presentation.Entities",
+  "id": "a10",
+  "displayName": "A10",
+  "statusSeverity": "Good",
+  "statusSeverityDescription": "No Exceptional Delays",
+  "bounds": "[[-0.08703,51.52719],[-0.04999,51.68256]]",
+  "envelope": "[[-0.08703,51.52719],[-0.08703,51.68256],[-0.04999,51.68256],[-0.04999,51.52719],[-0.08703,51.52719]]",
+  "url": "/Road/a10"
+ }
+]

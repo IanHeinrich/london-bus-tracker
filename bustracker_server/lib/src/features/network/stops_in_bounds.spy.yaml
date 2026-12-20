@@ -1,0 +1,7 @@
+### The stops in a viewport, nearest the centre first.
+class: StopsInBounds
+fields:
+  stops: List<BusStop>
+  ### True when the box held more stops than the cap and the farthest from
+  ### its centre were left out. The app should zoom in to see them all.
+  truncated: bool

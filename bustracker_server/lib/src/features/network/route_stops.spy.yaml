@@ -1,0 +1,16 @@
+### The stops of one line in one direction, in calling order, placed along
+### its route shape.
+class: RouteStops
+fields:
+  lineId: String
+  direction: RouteDirection
+  ### The version of the route shape [stopS] is measured along, as in
+  ### `RouteShape.version`.
+  version: String
+  stops: List<BusStop>
+  ### Each stop's metres along the route shape, matching [stops] one for
+  ### one, never decreasing; null for a stop the shape does not pass. The
+  ### same measure as `LiveVehicle.s`.
+  stopS: List<double?>
+  ### The name of the last stop.
+  terminusName: String

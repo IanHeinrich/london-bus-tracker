@@ -1,0 +1,12 @@
+### The available traffic cameras beside one line's route in one direction.
+class: RouteCameras
+fields:
+  ### The version of the route shape [cameras] are measured along, as in
+  ### `RouteShape.version`.
+  routeVersion: String
+  ### The version of the camera list they were matched from, as in
+  ### `CameraList.version`.
+  cameraVersion: String
+  ### In order along the route. A camera the route passes twice, as on a
+  ### loop, is listed at each pass.
+  cameras: List<RouteCamera>

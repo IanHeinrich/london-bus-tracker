@@ -1,0 +1,37 @@
+# Runs only Caddy, to check that Serverpod's streaming WebSocket survives the
+# proxy. Nothing here is deployed; production is
+# deploy/compose.yaml. See docs/streaming-check.md.
+#
+# Run from the repo root:  docker compose -f deploy/local/compose.yaml up -d
+#
+# Caddy proxies http://localhost:8880/ to the Serverpod dev server on the host
+# (port 8180), so start `serverpod start` first.
+
+name: bustracker-wscheck
+
+services:
+  caddy:
+    # The same minor as production's deploy/compose.yaml, so the check runs the
+    # Caddy that ships.
+    image: caddy:2.11-alpine
+    restart: "no"
+    ports:
+      # Loopback only: this is a development check, not a public listener.
+      - "127.0.0.1:8880:80"
+    # Docker Desktop (Windows, macOS) already resolves host.docker.internal.
+    # On Linux it does not, and `host-gateway` makes it resolve to the host
+    # there too; on Docker Desktop this entry is harmless.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    # Caddy's image declares /data and /config as volumes; with no certificates
+    # to keep, a tmpfs stops each run leaving anonymous volumes behind.
+    tmpfs:
+      - /data
+      - /config
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

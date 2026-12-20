@@ -1,0 +1,14 @@
+### The buses predicted at one stop, soonest first, each joined to its live
+### position when the feed has one.
+class: StopArrivals
+fields:
+  ### The server's clock in UTC when the answer was built. Count a
+  ### vehicle's GPS age as this less its `recordedAt`.
+  serverTime: DateTime
+  naptanId: String
+  ### When the predictions were fetched from TfL. Well over 30 s before
+  ### [serverTime] only when TfL could not be reached and the last answer
+  ### was served instead.
+  predictionsAt: DateTime
+  ### In order of expected arrival.
+  arrivals: List<StopArrival>

@@ -1,0 +1,10 @@
+### One line calling at a stop, in one direction.
+class: StopLine
+fields:
+  ### The network line id, e.g. `73` or `n73`, as in `BusLine.lineId`.
+  lineId: String
+  ### The public route name, e.g. `73` or `N73`.
+  name: String
+  direction: RouteDirection
+  ### The name of the stop where the stored route ends in this direction.
+  terminusName: String

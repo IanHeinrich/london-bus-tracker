@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · London Bus Tracker</title>
+  <meta name="theme-color" content="#F2F0EB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root { --ground: #F2F0EB; --card: #FFFFFF; --text: #1B1D21; --muted: #5E636B; --accent: #2347F5; --border: #D8D3C8; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ground: #14171B; --card: #1C2026; --text: #E8EAED; --muted: #9AA0A8; --accent: #6E8BFF; --border: #2E353D; }
+    }
+    html, body { margin: 0; background: var(--ground); color: var(--text); }
+    body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; }
+    h2 { font-size: 18px; margin: 32px 0 8px; }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); font-size: 14px; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); }
+    .back { display: inline-block; margin-bottom: 24px; text-decoration: none; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← Back to the map</a>
+  <h1>Privacy</h1>
+  <p class="muted">London Bus Tracker · last updated 20 December 2026</p>
+
+  <p>London Bus Tracker has no accounts, adverts, cookies or analytics. Some
+  things do have to leave your device for it to work, and they are listed
+  here.</p>
+
+  <h2>What stays on your device</h2>
+  <ul>
+    <li>Your location. If you allow it, the app uses it on your device to put
+    you on the map and list the stops near you. It is not sent to us.</li>
+    <li>Your starred stops and routes, and your appearance choice. They are
+    stored in your browser or on your phone. Clearing the site's data, or
+    uninstalling the app, removes them.</li>
+  </ul>
+
+  <h2>What our server sees</h2>
+  <ul>
+    <li>The part of the map you're looking at, and the stops,
+    routes and buses you open or search for, so it can send you the buses and
+    times for them. These requests aren't linked to you: there's no account,
+    and we don't keep them.</li>
+    <li>Your IP address, which every request carries. We use
+    it, in memory only, to stop any one visitor using more than their share of
+    the service, and we don't write it to our logs.</li>
+  </ul>
+
+  <h2>Other services involved</h2>
+  <ul>
+    <li>Cloudflare sits in front of our server to deliver the
+    app quickly and protect it from abuse. It handles each request, including
+    your IP address, under
+    <a href="https://www.cloudflare.com/privacypolicy/">its own privacy policy</a>.</li>
+    <li>Google Fonts. The app carries its own main font. If a
+    page needs an unusual symbol the font lacks, your browser may fetch it
+    from Google's font service, which sees your IP address.</li>
+    <li>Transport data comes from Transport for London and the
+    Bus Open Data Service. Our server fetches it; your device never contacts
+    them.</li>
+    <li>Traffic camera images and clips come from Transport
+    for London's traffic cameras. Our server fetches them and passes them on;
+    your device never contacts TfL. Cloudflare keeps copies of camera images
+    for about a minute to serve them quickly. Camera clips come straight from
+    our server, not through Cloudflare. We don't keep the images or clips, or
+    a record of which cameras you looked at.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p>Write to <a href="mailto:hello@heinrich.dev">hello@heinrich.dev</a>.</p>
+
+  <p class="muted">Powered by TfL Open Data. Contains OS data © Crown copyright
+  and database rights. Bus data from the Bus Open Data Service under the Open
+  Government Licence. Map data © OpenStreetMap contributors.</p>
+</main>
+</body>
+</html>

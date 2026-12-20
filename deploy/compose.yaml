@@ -1,0 +1,238 @@
+# One app, one small host (1 vCPU, 1.8 GB RAM), one Compose project: Caddy, a
+# one-shot migrate, the Serverpod monolith and a small Postgres.
+#
+# Run as:  docker compose -p "$APP_NAME" --env-file /opt/$APP_NAME/.env up -d
+# deploy.sh does this; see docs/deployment.md.
+#
+# Deliberately separate from bustracker_server/docker-compose.yaml, which is
+# development and test services only and stays that way.
+
+name: ${APP_NAME}
+
+# SERVER_IMAGE is passed in by deploy.sh, which gets it from the job that built
+# and pushed it (ghcr.io/<owner>/bustracker-server). Deliberately not
+# reconstructed from an owner and app name here: GHCR namespaces change
+# (transferring a repo to an organisation rewrites the path, with no redirect
+# from the old one), and a hardcoded owner would make that a silent pull
+# failure instead of a one-line change.
+x-server-image: &server_image
+  image: ${SERVER_IMAGE:?set by deploy.sh}:${IMAGE_TAG:?set by deploy.sh}
+
+# Docker's default json-file logging grows without bound, and the root disk is
+# the only disk on the box. Set here per service rather than in the host's
+# /etc/docker/daemon.json so it ships with a deploy and needs no hand-edit --
+# it takes effect as each container is next recreated. The migrate service
+# carries it too: `run --rm` removes the container afterwards, but the log
+# driver is still what holds its output while it runs, and one rule for every
+# service is simpler than an exception.
+x-logging: &logging
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+# The secrets the server image reads, as Serverpod's SERVERPOD_PASSWORD_<name>.
+# One block shared by `migrate` and `server`: the two run one image with one
+# config shape, so a boot-time password read cannot fail only in one of them.
+# Values live in /opt/<app>/.env on the host and never in this file.
+#
+# Required (`:?`): the server cannot do its job, or cannot start, without them.
+# Optional (`:-`): an empty value is read as absent, so a deploy is not blocked
+# before the key exists.
+x-server-secrets: &server_secrets
+  SERVERPOD_PASSWORD_database: ${SERVERPOD_PASSWORD_database:?set in /opt/<app>/.env}
+  SERVERPOD_PASSWORD_serviceSecret: ${SERVERPOD_PASSWORD_serviceSecret:?set in /opt/<app>/.env}
+  # The BODS SIRI-VM key. The live poller has nothing to poll without it.
+  SERVERPOD_PASSWORD_bodsApiKey: ${SERVERPOD_PASSWORD_bodsApiKey:?set in /opt/<app>/.env}
+  # The TfL Unified API app key. Anonymous calls work at a lower rate limit, so
+  # a missing key degrades rather than breaks.
+  SERVERPOD_PASSWORD_tflAppKey: ${SERVERPOD_PASSWORD_tflAppKey:-}
+  # Transactional email (Brevo) for health alert emails.
+  SERVERPOD_PASSWORD_brevoApiKey: ${SERVERPOD_PASSWORD_brevoApiKey:-}
+  # The From address for health alert emails: noreply@londonbustracker.co.uk.
+  SERVERPOD_PASSWORD_brevoSenderEmail: ${SERVERPOD_PASSWORD_brevoSenderEmail:-}
+  # Where health alerts are emailed (lib/src/features/health/). Empty means
+  # alerts are only logged.
+  SERVERPOD_PASSWORD_alertEmail: ${SERVERPOD_PASSWORD_alertEmail:-}
+  # The memory limit the memory alert measures against. Empty means 448, the
+  # mem_limit below.
+  SERVERPOD_PASSWORD_memoryLimitMb: ${SERVERPOD_PASSWORD_memoryLimitMb:-}
+
+# Memory budget. The VPS has 1.8 GB of RAM and a 2 GB swapfile (a safety net
+# for the host, not a place for containers to live), and it also runs the OS,
+# dockerd and other services, so the limits below are ceilings sized so that
+# even all four at once leave well over 600 MB for everything else:
+#
+#   caddy 96 + postgres 320 + server 448 + migrate 256 = 1120 MB
+#
+# Steady state is far lower (300-400 MB for the stack), and
+# migrate runs for seconds, only during a deploy, beside the old server. Without
+# a ceiling one leaking container takes the box's SSH with it; with
+# one, Docker OOM-kills that container alone and `restart: unless-stopped`
+# brings it back. Docker's default lets a container swap up to its own limit
+# again, which is the gentle behaviour wanted here, so memswap is left alone.
+
+services:
+  # Terminates TLS for the API and the web app and is the only service publishing host
+  # ports. Everything else is reachable only on this project's private network.
+  caddy:
+    <<: *logging
+    # Minor-pinned, like `alpine:3.23` in the server's Dockerfile and for
+    # the same reason: `2-alpine` walks across minor releases, so two
+    # deploys of one commit can run different Caddy builds and a bad
+    # upstream release lands unreviewed on the next `docker compose pull`,
+    # which deploy.sh does every time. Patches still flow; a minor bump is
+    # a decision. deploy/local/compose.yaml pins the same minor so the
+    # WebSocket check runs the Caddy that production does.
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    # Go with a handful of users: tens of MB resident. The headroom is for
+    # TLS handshakes and a WebSocket per connected phone.
+    mem_limit: 96m
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - /opt/${APP_NAME}/Caddyfile:/etc/caddy/Caddyfile:ro
+      # The map's pre-rendered base tiles, served under /tiles/ by the
+      # Caddyfile. Uploaded by rsync, not by a deploy (docs/deployment.md);
+      # deploy.sh only makes sure the directory exists.
+      - /opt/${APP_NAME}/tiles:/srv/tiles:ro
+      # The web app's builds, one directory per release tag plus a `current`
+      # link to the live one (deploy.sh). The link is relative and points inside
+      # this mount, so switching it needs no container restart.
+      - /opt/${APP_NAME}/web:/srv/web:ro
+      # Certificates and ACME account state. Named volumes, so a redeploy or an
+      # image bump never re-issues -- Let's Encrypt rate limits are weekly and a
+      # redeploy loop that loses this directory will find them.
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - internal
+    depends_on:
+      - server
+
+  # One-shot. Applies pending migrations and exits.
+  #
+  # Run EXPLICITLY by deploy.sh, never wired up with
+  # `depends_on: service_completed_successfully` -- Serverpod exits 0 here even
+  # when a migration failed (it only throws in development mode), so this
+  # container's exit code cannot be used as a gate. The real gate is the
+  # assertion deploy.sh runs against serverpod_migrations afterwards.
+  migrate:
+    <<: [*server_image, *logging]
+    restart: "no"
+    # Boots the same Dart runtime as the server, applies SQL and exits. Alive
+    # for seconds, and alongside the running server, so it gets its own,
+    # smaller ceiling rather than sharing the server's.
+    mem_limit: 256m
+    environment:
+      <<: *server_secrets
+      runmode: production
+      role: maintenance
+      applymigrations: "true"
+      serverid: migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - internal
+
+  server:
+    <<: [*server_image, *logging]
+    restart: unless-stopped
+    # The monolith: API, the live pipeline and its in-memory vehicle state, and
+    # the streaming WebSockets. A Dart AOT binary idles near 100 MB; the rest
+    # is room for the vehicle snapshot, feed responses and one socket per
+    # connected friend. The largest ceiling in the stack because it is the
+    # only part whose footprint follows the data.
+    mem_limit: 448m
+    # On stop the server finishes its live poll in hand (up to 60 s: BODS's
+    # 30 s answer timeout, then 30 s for the body) and releases the poller
+    # lease, so the next container polls at once instead of waiting out the
+    # lease. Docker's default 10 s would kill it first.
+    stop_grace_period: 75s
+    environment:
+      <<: *server_secrets
+      runmode: production
+      role: monolith
+      # Left off on purpose. Exactly one process applies migrations, and it is
+      # the one above.
+      applymigrations: "false"
+      serverid: default
+      # Reported by /status so the app can tell which release it is talking to.
+      BUSTRACKER_VERSION: ${IMAGE_TAG}
+      # Where the app fetches camera clips from: the media hostname, which is
+      # DNS-only in Cloudflare and which Caddy routes straight to the server
+      # (deploy/Caddyfile.tmpl). To turn clips off without a release, set
+      # BUSTRACKER_CLIPS_BASE_URL= (empty) in .env and recreate the server.
+      BUSTRACKER_CLIPS_BASE_URL: ${BUSTRACKER_CLIPS_BASE_URL-https://media.londonbustracker.co.uk}
+    # No published ports. Caddy reaches 8080 over the private network. 8081
+    # (Insights) and 8082 (web server) are not routed anywhere; Insights is
+    # reached over an SSH tunnel (docs/deployment.md).
+    networks:
+      - internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    <<: *logging
+    # The one floating tag left, and deliberately. Serverpod publishes no
+    # narrower tag than the major -- there is no `:16.14` to pin -- so the
+    # choice is this or a digest, and a digest with nothing watching it goes
+    # stale silently and skips security patches for the database. The major
+    # is data-compatible by Postgres' own policy, which is the property that
+    # actually matters here.
+    image: ghcr.io/serverpod/postgres:16
+    restart: unless-stopped
+    # shared_buffers 64 MB and max_connections 20 fit the memory budget above. Twenty is
+    # enough for one server process's pool plus a migrate run and a psql
+    # session, and every connection costs a few MB. effective_cache_size only
+    # informs the planner (it allocates nothing); it is set to what the page
+    # cache will realistically hold on this box. work_mem and
+    # maintenance_work_mem are lowered from the defaults for the same reason as
+    # the rest: small box, few concurrent queries. The ceiling is shared_buffers
+    # plus per-connection memory plus page cache, which the kernel reclaims
+    # under pressure, hence 320 MB.
+    mem_limit: 320m
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - max_connections=20
+      - -c
+      - effective_cache_size=192MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ${APP_NAME}
+      POSTGRES_PASSWORD: ${SERVERPOD_PASSWORD_database:?set in /opt/<app>/.env}
+    volumes:
+      - /srv/data/${APP_NAME}/postgres:/var/lib/postgresql/data
+    networks:
+      - internal
+    # The image ships no healthcheck, so without this `up --wait` and the
+    # depends_on conditions above return before Postgres accepts connections.
+    # Probed over TCP rather than the socket: the entrypoint runs a temporary
+    # server during first-time init that listens on the socket only, and a
+    # socket probe would call the database ready while migrate cannot reach it.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d ${APP_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+networks:
+  internal:
+
+volumes:
+  caddy_data:
+  caddy_config:

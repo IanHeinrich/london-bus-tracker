@@ -1,0 +1,45 @@
+# Production. Docker Compose on one host behind Caddy, which terminates
+# TLS and proxies to the API port below. See
+# docs/deployment.md.
+
+# Configuration for the main API server.
+# Caddy proxies api.londonbustracker.co.uk -> server:8080. The release workflow
+# renders the same host into the Caddyfile (API_DOMAIN in release.yml); keep the
+# two in step.
+apiServer:
+  port: 8080
+  publicHost: api.londonbustracker.co.uk
+  publicPort: 443
+  publicScheme: https
+
+# Configuration for the Insights server.
+# Deliberately NOT public: no Caddy site block routes to it and the
+# host firewall opens only 80/443 to the world. Reach it over an SSH tunnel.
+# publicHost is localhost so nothing advertises otherwise.
+insightsServer:
+  port: 8081
+  publicHost: localhost
+  publicPort: 8081
+  publicScheme: http
+
+# `postgres` is the Compose service name on this app's private network. The
+# connection never leaves that network and the container publishes no host port,
+# so requireSsl buys nothing here. SERVERPOD_DATABASE_HOST overrides the host if
+# it ever has to. The password comes from the SERVERPOD_PASSWORD_database
+# environment variable, and the service secret from
+# SERVERPOD_PASSWORD_serviceSecret, both set in /opt/bustracker/.env on the
+# host -- never from a committed passwords.yaml.
+database:
+  host: postgres
+  port: 5432
+  name: bustracker
+  user: postgres
+  requireSsl: false
+
+maxRequestSize: 524288 # The maximum size of requests allowed in bytes
+
+# Console session logs stay off in production. Structured logs reach stdout
+# through serverpod_logger_plus instead (lib/server.dart), with secrets
+# redacted.
+sessionLogs:
+  consoleEnabled: false

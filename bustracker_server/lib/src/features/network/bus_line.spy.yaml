@@ -1,0 +1,14 @@
+### One bus line, as the nightly network refresh last saw it listed.
+class: BusLine
+table: bus_line
+fields:
+  ### The feed's line id, e.g. `73` or `n73`. Lowercase for night routes.
+  lineId: String
+  ### The public route name, e.g. `73` or `N73`.
+  name: String
+  ### When the row last changed. A refresh that finds nothing new leaves it.
+  updatedAt: DateTime
+indexes:
+  bus_line_line_id_idx:
+    fields: lineId
+    unique: true

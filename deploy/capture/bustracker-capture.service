@@ -1,0 +1,22 @@
+# The feed capture: BODS fixes, TfL arrivals, route snapshots and traffic into
+# hourly gzip NDJSON files. Runs indefinitely (no --until); see
+# bustracker_lab/README.md, "Running it on a server".
+[Unit]
+Description=bustracker lab capture: BODS fixes, TfL arrivals, routes and traffic into hourly files
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=deploy
+EnvironmentFile=/opt/bustracker/capture.env
+ExecStart=/opt/bustracker/capture/bustracker_lab capture --out /opt/bustracker/capture/data
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=120
+Nice=10
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

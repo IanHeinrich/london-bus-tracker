@@ -1,0 +1,14 @@
+name: bustracker_core
+description: Pure Dart geometry, map matching and estimators shared by the server, app and lab.
+publish_to: none
+
+environment:
+  sdk: '^3.10.3'
+
+resolution: workspace
+
+dev_dependencies:
+  # Lint rules referenced by analysis_options.yaml.
+  lints: '>=3.0.0 <7.0.0'
+  # Unit tests for the geometry and the estimators.
+  test: ^1.25.5

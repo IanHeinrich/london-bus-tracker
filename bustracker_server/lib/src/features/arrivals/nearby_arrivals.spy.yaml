@@ -1,0 +1,10 @@
+### The arrivals at a batch of Nearby stops, and how long the app should
+### wait before asking again: the server lengthens it when TfL demand is
+### high.
+class: NearbyArrivals
+fields:
+  ### One entry per stop asked for, in the order asked; null when that
+  ### stop's arrivals are unavailable.
+  stops: List<StopArrivals?>
+  ### Seconds until the next refresh. The app adds its own jitter.
+  refreshSeconds: int

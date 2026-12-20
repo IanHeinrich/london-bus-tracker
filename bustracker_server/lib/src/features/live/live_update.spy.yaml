@@ -1,0 +1,20 @@
+### One message on the live stream.
+###
+### A snapshot replaces the app's whole set of buses; a delta changes it.
+class: LiveUpdate
+fields:
+  ### The server's clock in UTC, so the app can correct its own skew before
+  ### animating from each vehicle's `recordedAt`.
+  serverTime: DateTime
+  ### True for the first message and the first after each subscription
+  ### change: [vehicles] is then the whole set and [removed] is empty.
+  isSnapshot: bool
+  ### In a snapshot, every bus in the subscription. In a delta, the buses
+  ### added or whose fix, flags, direction or line changed since the last
+  ### message.
+  vehicles: List<LiveVehicle>
+  ### Plates of buses that left the subscription or were forgotten.
+  removed: List<String>
+  ### True when the viewport held more buses than the cap and the farthest
+  ### from its centre were left out.
+  truncated: bool

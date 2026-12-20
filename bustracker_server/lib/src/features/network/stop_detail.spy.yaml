@@ -1,0 +1,6 @@
+### A stop and every line that calls at it.
+class: StopDetail
+fields:
+  stop: BusStop
+  ### In route-number order, outbound before inbound.
+  lines: List<StopLine>

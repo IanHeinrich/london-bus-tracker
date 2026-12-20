@@ -1,0 +1,10 @@
+### The live buses on one line, in order along each direction.
+class: LiveSnapshot
+fields:
+  ### The server's clock in UTC, so the app can correct its own skew before
+  ### animating from each vehicle's `recordedAt`.
+  serverTime: DateTime
+  vehicles: List<LiveVehicle>
+  ### True when the line had more buses than the cap and the last of them
+  ### were left out.
+  truncated: bool

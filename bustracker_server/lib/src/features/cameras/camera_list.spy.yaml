@@ -1,0 +1,13 @@
+### Every available traffic camera, with a version the app caches them by.
+class: CameraList
+fields:
+  ### A hash of the cameras served and [clipsBaseUrl]. The app sends it
+  ### back as `knownVersion`; it stays the same while the list does, across
+  ### restarts too.
+  version: String
+  ### Available cameras only, by camera id.
+  cameras: List<TrafficCamera>
+  ### Where to fetch clips from, as `<clipsBaseUrl>/cams/<cameraId>.mp4`
+  ### (e.g. `https://media.londonbustracker.co.uk`); null when clips are off,
+  ### and then the app does not offer them. Part of [version].
+  clipsBaseUrl: String?

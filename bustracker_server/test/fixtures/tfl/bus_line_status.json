@@ -1,0 +1,325 @@
+[
+ {
+  "$type": "Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities",
+  "id": "1",
+  "name": "1",
+  "modeName": "bus",
+  "disruptions": [],
+  "created": "2026-12-02T11:19:57.767Z",
+  "modified": "2026-12-13T08:30:00.000Z",
+  "lineStatuses": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entities",
+    "id": 0,
+    "lineId": "1",
+    "statusSeverity": 0,
+    "statusSeverityDescription": "Special Service",
+    "reason": "EUSTON ROAD, NW1: Between 21:00 and 05:00 nightly until Tuesday 15 December, route 1 is on diversion in both directions due to works. Buses will not be serving stops from 'Upper Woburn Place (M)' to 'Southampton Row (B)'.",
+    "created": "0001-01-01T00:00:00",
+    "validityPeriods": [
+     {
+      "$type": "Tfl.Api.Presentation.Entities.ValidityPeriod, Tfl.Api.Presentation.Entities",
+      "fromDate": "2026-12-13T08:00:00Z",
+      "toDate": "2026-12-15T05:00:00Z",
+      "isNow": true
+     }
+    ],
+    "disruption": {
+     "$type": "Tfl.Api.Presentation.Entities.Disruption, Tfl.Api.Presentation.Entities",
+     "category": "PlannedWork",
+     "categoryDescription": "PlannedWork",
+     "description": "EUSTON ROAD, NW1: Between 21:00 and 05:00 nightly until Tuesday 15 December, route 1 is on diversion in both directions due to works. Buses will not be serving stops from 'Upper Woburn Place (M)' to 'Southampton Row (B)'.",
+     "created": "2026-11-28T18:41:00Z",
+     "affectedRoutes": [],
+     "affectedStops": []
+    }
+   }
+  ],
+  "routeSections": [],
+  "serviceTypes": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentation.Entities",
+    "name": "Regular",
+    "uri": "/Line/Route?ids=1&serviceTypes=Regular"
+   }
+  ],
+  "crowding": {
+   "$type": "Tfl.Api.Presentation.Entities.Crowding, Tfl.Api.Presentation.Entities"
+  }
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities",
+  "id": "10",
+  "name": "10",
+  "modeName": "bus",
+  "disruptions": [],
+  "created": "2026-12-02T11:19:57.767Z",
+  "modified": "2026-12-13T08:30:00.000Z",
+  "lineStatuses": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entities",
+    "id": 0,
+    "statusSeverity": 10,
+    "statusSeverityDescription": "Good Service",
+    "created": "0001-01-01T00:00:00",
+    "validityPeriods": []
+   }
+  ],
+  "routeSections": [],
+  "serviceTypes": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentation.Entities",
+    "name": "Regular",
+    "uri": "/Line/Route?ids=10&serviceTypes=Regular"
+   }
+  ],
+  "crowding": {
+   "$type": "Tfl.Api.Presentation.Entities.Crowding, Tfl.Api.Presentation.Entities"
+  }
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities",
+  "id": "12",
+  "name": "12",
+  "modeName": "bus",
+  "disruptions": [],
+  "created": "2026-12-02T11:19:57.767Z",
+  "modified": "2026-12-13T08:30:00.000Z",
+  "lineStatuses": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entities",
+    "id": 0,
+    "statusSeverity": 10,
+    "statusSeverityDescription": "Good Service",
+    "created": "0001-01-01T00:00:00",
+    "validityPeriods": []
+   }
+  ],
+  "routeSections": [],
+  "serviceTypes": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentation.Entities",
+    "name": "Regular",
+    "uri": "/Line/Route?ids=12&serviceTypes=Regular"
+   }
+  ],
+  "crowding": {
+   "$type": "Tfl.Api.Presentation.Entities.Crowding, Tfl.Api.Presentation.Entities"
+  }
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities",
+  "id": "25",
+  "name": "25",
+  "modeName": "bus",
+  "disruptions": [],
+  "created": "2026-12-02T11:19:57.767Z",
+  "modified": "2026-12-13T08:30:00.000Z",
+  "lineStatuses": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entities",
+    "id": 0,
+    "lineId": "25",
+    "statusSeverity": 6,
+    "statusSeverityDescription": "Severe Delays",
+    "reason": "MILE END ROAD, E1: Severe delays in both directions because of a burst water main.",
+    "created": "0001-01-01T00:00:00",
+    "validityPeriods": [
+     {
+      "$type": "Tfl.Api.Presentation.Entities.ValidityPeriod, Tfl.Api.Presentation.Entities",
+      "fromDate": "2026-12-13T09:00:00Z",
+      "toDate": "2026-12-13T12:00:00Z",
+      "isNow": false
+     }
+    ],
+    "disruption": {
+     "$type": "Tfl.Api.Presentation.Entities.Disruption, Tfl.Api.Presentation.Entities",
+     "category": "RealTime",
+     "categoryDescription": "RealTime",
+     "description": "MILE END ROAD, E1: Severe delays in both directions because of a burst water main.",
+     "created": "2026-11-28T18:41:00Z",
+     "affectedRoutes": [],
+     "affectedStops": []
+    }
+   }
+  ],
+  "routeSections": [],
+  "serviceTypes": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentation.Entities",
+    "name": "Regular",
+    "uri": "/Line/Route?ids=25&serviceTypes=Regular"
+   }
+  ],
+  "crowding": {
+   "$type": "Tfl.Api.Presentation.Entities.Crowding, Tfl.Api.Presentation.Entities"
+  }
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities",
+  "id": "38",
+  "name": "38",
+  "modeName": "bus",
+  "disruptions": [],
+  "created": "2026-12-02T11:19:57.767Z",
+  "modified": "2026-12-13T08:30:00.000Z",
+  "lineStatuses": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entities",
+    "id": 0,
+    "lineId": "38",
+    "statusSeverity": 0,
+    "statusSeverityDescription": "Special Service",
+    "reason": "ESSEX ROAD, N1: From 21:00 on Monday 14 December until Tuesday 15 December, route 38 will be diverted in both directions because of resurfacing works.",
+    "created": "0001-01-01T00:00:00",
+    "validityPeriods": [
+     {
+      "$type": "Tfl.Api.Presentation.Entities.ValidityPeriod, Tfl.Api.Presentation.Entities",
+      "fromDate": "2026-12-14T21:00:00Z",
+      "toDate": "2026-12-15T05:00:00Z",
+      "isNow": false
+     }
+    ],
+    "disruption": {
+     "$type": "Tfl.Api.Presentation.Entities.Disruption, Tfl.Api.Presentation.Entities",
+     "category": "PlannedWork",
+     "categoryDescription": "PlannedWork",
+     "description": "ESSEX ROAD, N1: From 21:00 on Monday 14 December until Tuesday 15 December, route 38 will be diverted in both directions because of resurfacing works.",
+     "created": "2026-11-28T18:41:00Z",
+     "affectedRoutes": [],
+     "affectedStops": []
+    }
+   }
+  ],
+  "routeSections": [],
+  "serviceTypes": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentation.Entities",
+    "name": "Regular",
+    "uri": "/Line/Route?ids=38&serviceTypes=Regular"
+   }
+  ],
+  "crowding": {
+   "$type": "Tfl.Api.Presentation.Entities.Crowding, Tfl.Api.Presentation.Entities"
+  }
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities",
+  "id": "73",
+  "name": "73",
+  "modeName": "bus",
+  "disruptions": [],
+  "created": "2026-12-02T11:19:57.767Z",
+  "modified": "2026-12-13T08:30:00.000Z",
+  "lineStatuses": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entities",
+    "id": 0,
+    "statusSeverity": 10,
+    "statusSeverityDescription": "Good Service",
+    "created": "0001-01-01T00:00:00",
+    "validityPeriods": []
+   }
+  ],
+  "routeSections": [],
+  "serviceTypes": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentation.Entities",
+    "name": "Regular",
+    "uri": "/Line/Route?ids=73&serviceTypes=Regular"
+   }
+  ],
+  "crowding": {
+   "$type": "Tfl.Api.Presentation.Entities.Crowding, Tfl.Api.Presentation.Entities"
+  }
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities",
+  "id": "100",
+  "name": "100",
+  "modeName": "bus",
+  "disruptions": [],
+  "created": "2026-12-02T11:19:57.767Z",
+  "modified": "2026-12-13T08:30:00.000Z",
+  "lineStatuses": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entities",
+    "id": 0,
+    "lineId": "100",
+    "statusSeverity": 9,
+    "statusSeverityDescription": "Minor Delays",
+    "reason": "ST PAULS, EC4: Minor delays earlier because of an event.",
+    "created": "0001-01-01T00:00:00",
+    "validityPeriods": [
+     {
+      "$type": "Tfl.Api.Presentation.Entities.ValidityPeriod, Tfl.Api.Presentation.Entities",
+      "fromDate": "2026-12-12T08:00:00Z",
+      "toDate": "2026-12-12T12:00:00Z",
+      "isNow": false
+     }
+    ],
+    "disruption": {
+     "$type": "Tfl.Api.Presentation.Entities.Disruption, Tfl.Api.Presentation.Entities",
+     "category": "RealTime",
+     "categoryDescription": "RealTime",
+     "description": "ST PAULS, EC4: Minor delays earlier because of an event.",
+     "created": "2026-11-28T18:41:00Z",
+     "affectedRoutes": [],
+     "affectedStops": []
+    }
+   }
+  ],
+  "routeSections": [],
+  "serviceTypes": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentation.Entities",
+    "name": "Regular",
+    "uri": "/Line/Route?ids=100&serviceTypes=Regular"
+   }
+  ],
+  "crowding": {
+   "$type": "Tfl.Api.Presentation.Entities.Crowding, Tfl.Api.Presentation.Entities"
+  }
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities",
+  "id": "n73",
+  "name": "N73",
+  "modeName": "bus",
+  "disruptions": [],
+  "created": "2026-12-02T11:19:57.767Z",
+  "modified": "2026-12-13T08:30:00.000Z",
+  "lineStatuses": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entities",
+    "id": 0,
+    "lineId": "n73",
+    "statusSeverity": 9,
+    "statusSeverityDescription": "Minor Delays",
+    "reason": "Minor delays in both directions because of traffic.",
+    "created": "0001-01-01T00:00:00",
+    "validityPeriods": [],
+    "disruption": {
+     "$type": "Tfl.Api.Presentation.Entities.Disruption, Tfl.Api.Presentation.Entities",
+     "category": "RealTime",
+     "categoryDescription": "RealTime",
+     "description": "Minor delays in both directions because of traffic.",
+     "created": "2026-11-28T18:41:00Z",
+     "affectedRoutes": [],
+     "affectedStops": []
+    }
+   }
+  ],
+  "routeSections": [],
+  "serviceTypes": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentation.Entities",
+    "name": "Regular",
+    "uri": "/Line/Route?ids=n73&serviceTypes=Regular"
+   }
+  ],
+  "crowding": {
+   "$type": "Tfl.Api.Presentation.Entities.Crowding, Tfl.Api.Presentation.Entities"
+  }
+ }
+]

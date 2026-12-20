@@ -1,0 +1,34 @@
+### One bus on the live map, kept compact (about 100 bytes on the wire).
+class: LiveVehicle
+fields:
+  ### The registration plate, e.g. `LTZ1521`. TfL's `vehicleId` is the same.
+  plate: String
+  ### The network line id, e.g. `73` or `n73`, as in `BusLine.lineId`.
+  lineId: String
+  ### The matched direction, or the feed's direction when the line has no
+  ### stored shape. Null when neither is known.
+  direction: RouteDirection?
+  ### The point on the route line at [s] while on route, otherwise the
+  ### reported position.
+  lat: double
+  lon: double
+  ### Estimated metres along the direction's route shape at [recordedAt].
+  ### Null when the line has no stored shape.
+  s: double?
+  ### Estimated speed along the route in metres per second at [recordedAt].
+  v: double?
+  ### Degrees clockwise from north: the route line's heading at [s], or the
+  ### reported bearing when the line has no stored shape.
+  heading: double?
+  ### When the latest fix was taken. Animate and count "updated N s ago"
+  ### from this, not from when it arrived.
+  recordedAt: DateTime
+  flags: List<LiveVehicleFlag>
+  ### The destination shown on the bus, sometimes truncated by the feed.
+  destination: String?
+  ### The name of the stop where the trip ends, when it ends early: set
+  ### exactly when [flags] holds `endsEarly`.
+  endsAt: String?
+  ### When the first fix of the still run was taken: set exactly when
+  ### [flags] holds `stuck`.
+  stuckSince: DateTime?

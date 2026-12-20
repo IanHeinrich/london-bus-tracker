@@ -1,0 +1,176 @@
+# Rendered per deploy into /opt/<app>/Caddyfile. The API_DOMAIN and
+# APP_DOMAIN placeholders are substituted by the release job (sed); do not
+# edit the generated copy on the host, it is overwritten on the next deploy.
+#
+# `server` is the Compose service name on this project's private network. With
+# one app per host there is no shared network and no name to collide with.
+#
+# deploy/local/Caddyfile carries the same proxy rules without TLS, for the
+# check in docs/streaming-check.md. Keep the two in step.
+{
+	# Where Let's Encrypt sends expiry warnings. Not a secret.
+	email ops@heinrich.dev
+
+	# Cloudflare sits in front of every public name. Its edge connects from
+	# these published ranges (https://www.cloudflare.com/ips/, checked 12 Dec
+	# 2026) and puts the visitor's address in CF-Connecting-IP. Caddy believes
+	# that header only from these addresses, so {client_ip} is the visitor
+	# behind Cloudflare and the direct peer for anyone else; a client cannot
+	# set its own. Refresh the list if Cloudflare publishes new ranges.
+	servers {
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+# The API's hostname (the web app has its own, below): Serverpod's API server registers
+# /, /livez and /readyz at the root and every endpoint is /<endpoint>/<method>.
+#
+# Streaming rides on the same server and port. Serverpod 4.0.0-beta.4 serves
+# every streaming method over ONE WebSocket at GET /v1/websocket (server:
+# lib/src/server/server.dart; client: serverpod_client's
+# serverpod_client_shared.dart rewrites the host to ws/wss with that path).
+# There are no other upgrade paths. The client multiplexes all of its streams
+# over that socket and pings every 20 s with a 40 s idle timeout, and the
+# server pings every 30 s, so a live stream is never idle at the TCP level.
+#
+# Nothing below matches on /v1/websocket or touches the Upgrade and Connection
+# headers, on purpose. Caddy's reverse_proxy forwards an upgrade as it is, and
+# a `handle` rule on that path, or a header_up that touches those headers, is
+# a way to break it. The one header_up below only adds X-Client-IP, which the
+# upgrade request carries like any other header.
+API_DOMAIN {
+	# A far smaller win than a web app's, but free for the JSON endpoints. The
+	# WebSocket path is excluded so the upgrade response and the frames behind
+	# it never pass through the compressor: they are already small, and
+	# compression buys nothing on a stream.
+	@compressible not path /v1/websocket
+	encode @compressible zstd gzip
+
+	# The map's pre-rendered base tiles, /tiles/v<N>/<style>/{z}/{x}/{y}.webp,
+	# straight from disk: /opt/<app>/tiles on the host, mounted read-only at
+	# /srv/tiles (compose.yaml). The Dart server never sees these requests.
+	#
+	# Caddy runs `handle` before `reverse_proxy`, and file_server answers
+	# every request it gets, a missing tile with a bare 404, so nothing under
+	# /tiles/ reaches the proxy. The matcher is /tiles/* only, so the
+	# WebSocket path, like every other path, goes on to reverse_proxy exactly
+	# as before; that directive is deliberately left outside any `handle`.
+	#
+	# A tile's path never changes content: a new rendering is a new v<N>
+	# directory and an app release. So a served tile is cacheable for a year
+	# and immutable. A 404 carries no such header, so a tile uploaded later
+	# under the same version is not hidden. file_server types .webp as
+	# image/webp; WebP is already compressed and `encode` above leaves it
+	# alone. No `browse`: a directory answers 404, not a listing.
+	#
+	# The web app runs on its own host and loads tiles with fetch(), which
+	# the browser allows only with a CORS header. Tiles are public, so any
+	# origin may read them.
+	handle /tiles/* {
+		root * /srv
+		header Access-Control-Allow-Origin "*"
+		header Cache-Control "public, max-age=31536000, immutable" {
+			match status 2xx 304
+		}
+		file_server
+	}
+
+	# Traffic-camera clips never go through Cloudflare: its self-serve terms
+	# keep video off the CDN. They are served on the media host below, which
+	# is DNS-only; here they are refused. Camera stills (/cams/<id>.jpg) go on to
+	# the Dart server like any other path, and Cloudflare caches them for a
+	# minute (the server sends s-maxage=60).
+	@clip path_regexp ^/cams/.*\.mp4$
+	handle @clip {
+		respond 404
+	}
+
+	# relic, the web server under Serverpod, accepts a WebSocket handshake
+	# only when its Origin names this host, and Serverpod 4.0.0-beta.4 does
+	# not turn that off (4.2.0 does). The web app on APP_DOMAIN is another
+	# host, so its Origin is dropped here. Nothing relies on the Origin:
+	# the API is public, with no sign-in and no cookies.
+	# Any other site keeps its Origin and relic refuses the stream. The
+	# localhost origin is `python -m http.server 8200` on a dev machine
+	# serving a local web build against this server.
+	@webApp expression {header.Origin} in ["https://APP_DOMAIN", "http://localhost:8200"]
+	request_header @webApp -Origin
+
+	reverse_proxy server:8080 {
+		# The visitor's address, as Caddy worked it out above, for the server's
+		# per-client limits. Replaces any X-Client-IP the client sent.
+		header_up X-Client-IP {client_ip}
+
+		# By default Caddy closes every proxied WebSocket when it reloads its
+		# config, and deploy.sh reloads on every release. This keeps open
+		# streams alive across a reload for up to ten minutes, so a Caddyfile
+		# change that does not restart the Dart server does not drop the map.
+		# (A release replaces the server container, which closes its sockets
+		# regardless; the app's reconnect handles that.)
+		stream_close_delay 10m
+
+		# Deliberately NOT set: `stream_timeout`, a hard cap on an upgraded
+		# connection's lifetime. Caddy applies no idle timeout to a hijacked
+		# connection, so leaving it unset is what lets a stream stay open for
+		# as long as the phone does.
+	}
+}
+
+# The web app (londonbustracker.co.uk): the Flutter web build, unpacked per
+# release into /opt/<app>/web/<tag> by deploy.sh with a `current` link to the
+# live one, and mounted read-only at /srv/web (compose.yaml).
+#
+# Every file is revalidated (no-cache with the ETag file_server sends): Flutter
+# names its files the same in every build, so a long cache would mix two
+# releases. A 304 costs a round trip and no body. Any path that is not a file
+# is a plain page if one is named after it (/privacy is privacy.html) and
+# otherwise one of the app's own addresses (/search, ...), which gets
+# index.html for Flutter to route.
+#
+# The content security policy allows what the app needs and nothing else:
+# its own files, WebAssembly for the renderer, the API over https and wss,
+# the fallback fonts Flutter fetches from fonts.gstatic.com, blob/data for
+# images it decodes itself (camera stills included: they are fetched from the
+# API and decoded in the app), and traffic-camera clips from the media host.
+# Location is allowed for this site only.
+APP_DOMAIN {
+	encode zstd gzip
+	root * /srv/web/current
+	header {
+		Cache-Control "no-cache"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://API_DOMAIN wss://API_DOMAIN https://fonts.gstatic.com; media-src https://media.APP_DOMAIN; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+	}
+	try_files {path} {path}.html /index.html
+	file_server
+}
+
+# Traffic-camera clips (/cams/<id>.mp4), and nothing else, on their own
+# hostname. Its DNS record is DNS-only (grey cloud), not proxied: Cloudflare's
+# self-serve terms keep video off its CDN. So this host is reached directly,
+# {client_ip} is the visitor's own address, and the Dart server's clip cache
+# and per-client limits are all that stand in front of TfL's bucket. Range
+# requests pass straight through; iOS Safari plays video only with them.
+media.APP_DOMAIN {
+	@clip path_regexp ^/cams/[0-9]{5}\.[0-9]{5}\.mp4$
+	handle @clip {
+		reverse_proxy server:8080 {
+			header_up X-Client-IP {client_ip}
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+# One address for the app: www goes to the plain domain.
+www.APP_DOMAIN {
+	redir https://APP_DOMAIN{uri} permanent
+}
+
+# Nothing routes to 8081 or 8082. The Insights server is admin surface: it is
+# not in the firewall and not in this file, and is reached over an SSH tunnel
+# instead (docs/deployment.md). The web server has no public routes in this app.

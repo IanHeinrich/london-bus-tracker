@@ -1,0 +1,138 @@
+{
+ "lineId": "syn",
+ "lineName": "SYN",
+ "direction": "outbound",
+ "mode": "bus",
+ "lineStrings": [
+  "[[[-0.1, 51.5], [-0.0996, 51.5], [-0.0992, 51.5], [-0.0988, 51.5], [-0.0984, 51.5], [-0.098, 51.5], [-0.0976, 51.5], [-0.0972, 51.5], [-0.0968, 51.5], [-0.0964, 51.5], [-0.096, 51.5]]]",
+  "[[[-0.1, 51.5], [-0.099, 51.5], [-0.098, 51.5], [-0.098, 51.501], [-0.098, 51.502], [-0.098, 51.503]]]"
+ ],
+ "stopPointSequences": [
+  {
+   "lineId": "syn",
+   "direction": "outbound",
+   "branchId": 0,
+   "nextBranchIds": [
+    1,
+    2
+   ],
+   "prevBranchIds": [],
+   "stopPoint": [
+    {
+     "id": "SYNT1",
+     "name": "Synthetic SYNT1",
+     "stopLetter": "A",
+     "towards": "Nowhere",
+     "lat": 51.5,
+     "lon": -0.1
+    },
+    {
+     "id": "SYNT2",
+     "name": "Synthetic SYNT2",
+     "stopLetter": "B",
+     "towards": "Nowhere",
+     "lat": 51.5,
+     "lon": -0.099
+    },
+    {
+     "id": "SYNT3",
+     "name": "Synthetic SYNT3",
+     "stopLetter": "C",
+     "towards": "Nowhere",
+     "lat": 51.5,
+     "lon": -0.098
+    }
+   ],
+   "serviceType": "Regular"
+  },
+  {
+   "lineId": "syn",
+   "direction": "outbound",
+   "branchId": 1,
+   "nextBranchIds": [],
+   "prevBranchIds": [
+    0
+   ],
+   "stopPoint": [
+    {
+     "id": "SYNA1",
+     "name": "Synthetic SYNA1",
+     "stopLetter": "D",
+     "towards": "Nowhere",
+     "lat": 51.501,
+     "lon": -0.098
+    },
+    {
+     "id": "SYNA2",
+     "name": "Synthetic SYNA2",
+     "stopLetter": "E",
+     "towards": "Nowhere",
+     "lat": 51.502,
+     "lon": -0.098
+    },
+    {
+     "id": "SYNA3",
+     "name": "Synthetic SYNA3",
+     "stopLetter": "F",
+     "towards": "Nowhere",
+     "lat": 51.503,
+     "lon": -0.098
+    }
+   ],
+   "serviceType": "Regular"
+  },
+  {
+   "lineId": "syn",
+   "direction": "outbound",
+   "branchId": 2,
+   "nextBranchIds": [],
+   "prevBranchIds": [
+    0
+   ],
+   "stopPoint": [
+    {
+     "id": "SYNB1",
+     "name": "Synthetic SYNB1",
+     "stopLetter": "G",
+     "towards": "Nowhere",
+     "lat": 51.5,
+     "lon": -0.097
+    },
+    {
+     "id": "SYNB2",
+     "name": "Synthetic SYNB2",
+     "stopLetter": "H",
+     "towards": "Nowhere",
+     "lat": 51.5,
+     "lon": -0.096
+    }
+   ],
+   "serviceType": "Regular"
+  }
+ ],
+ "orderedLineRoutes": [
+  {
+   "name": "Trunk to B",
+   "naptanIds": [
+    "SYNT1",
+    "SYNT2",
+    "SYNT3",
+    "SYNB1",
+    "SYNB2"
+   ],
+   "serviceType": "Regular"
+  },
+  {
+   "name": "Trunk to A",
+   "naptanIds": [
+    "SYNT1",
+    "SYNT2",
+    "SYNT3",
+    "SYNA1",
+    "SYNA2",
+    "SYNA3"
+   ],
+   "serviceType": "Regular"
+  }
+ ]
+}

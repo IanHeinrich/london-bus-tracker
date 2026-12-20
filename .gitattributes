@@ -1,0 +1,6 @@
+# The Serverpod generator and most tooling write LF; without this, Windows
+# checkouts get CRLF churn on generated files, and the Dockerfile's sed over the
+# root pubspec would see CRLF. Batch files are the one format that needs CRLF.
+*	text=auto eol=lf
+*.cmd	text eol=crlf
+*.bat	text eol=crlf

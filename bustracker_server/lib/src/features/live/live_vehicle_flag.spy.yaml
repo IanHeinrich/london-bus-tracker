@@ -1,0 +1,19 @@
+### Something worth telling a rider about one bus, beyond where it is.
+###
+### Bunching is not one: the app works it out from the buses it has.
+enum: LiveVehicleFlag
+serialized: byName
+values:
+  ### The latest fix is more than 90 s old.
+  - stale
+  ### The latest fix is more than 60 m from the route line, or the line has
+  ### no stored shape.
+  - offRoute
+  ### The trip ends at a stop ahead, at least two stops before the end of
+  ### the route and not where a timetabled short route ends. The stop's
+  ### name is `LiveVehicle.endsAt`.
+  - endsEarly
+  ### At least 3 fixes spanning 2 min or more, all within 15 m of each other,
+  ### away from a stop and either end of the route. Clears on the first fix
+  ### more than 25 m away. When it began is `LiveVehicle.stuckSince`.
+  - stuck

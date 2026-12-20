@@ -1,0 +1,11 @@
+### One stop a bus is predicted at.
+class: UpcomingCall
+fields:
+  naptanId: String
+  stopName: String
+  ### TfL's own prediction.
+  expectedArrival: DateTime
+  ### The range the bus is likely to arrive in, as in `StopArrival`.
+  ### [earliest] is never before the answer's `serverTime`.
+  earliest: DateTime
+  latest: DateTime

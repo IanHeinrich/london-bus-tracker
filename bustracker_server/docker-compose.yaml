@@ -1,0 +1,50 @@
+# Every published port is bound to loopback. These are development and test
+# databases with their passwords committed in this file, which is fine while
+# they are reachable only from this machine and is not while a laptop is on a
+# conference network. The ports are 8190 and 9190, not Serverpod's default
+# 8090 and 9090, so they can run beside another Serverpod project.
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "127.0.0.1:8190:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: bustracker
+      POSTGRES_PASSWORD: "3L1xu8KaYjLWJyNFDKDmHSbVa0AOrZI0"
+    volumes:
+      - bustracker_data:/var/lib/postgresql/data
+    # The image ships no healthcheck, so without this `docker compose up
+    # --wait` returns before PostgreSQL accepts connections. Probing over TCP
+    # rather than the socket skips the temporary server the entrypoint runs
+    # during first-time init, which listens on the socket only.
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "bustracker"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "127.0.0.1:9190:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: bustracker_test
+      POSTGRES_PASSWORD: "pKVnW86XA65G2FCnlwXslBoN3oYdEOgd"
+    volumes:
+      - bustracker_test_data:/var/lib/postgresql/data
+    # Same probe as `postgres` above.
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "bustracker_test"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+volumes:
+  bustracker_data:
+  bustracker_test_data:

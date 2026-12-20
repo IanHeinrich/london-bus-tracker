@@ -1,0 +1,33 @@
+{
+ "incidents": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [[-0.13345, 51.52647], [-0.13201, 51.52690], [-0.13010, 51.52741]]
+   },
+   "properties": {
+    "id": "4819f7bc7b3de4f8b4e3b39f1e9b9c43",
+    "iconCategory": 6,
+    "magnitudeOfDelay": 2,
+    "events": [{"description": "Queuing traffic", "code": 101, "iconCategory": 6}],
+    "startTime": "2026-12-07T09:41:30Z",
+    "endTime": "2026-12-07T10:30:00Z",
+    "from": "Gower Street",
+    "to": "Upper Woburn Place",
+    "length": 412.6,
+    "delay": 95,
+    "roadNumbers": ["A501"],
+    "timeValidity": "present",
+    "probabilityOfOccurrence": "certain",
+    "numberOfReports": null,
+    "lastReportTime": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {"type": "Point", "coordinates": [-0.0965, 51.5401]},
+   "properties": {"iconCategory": 9}
+  }
+ ]
+}

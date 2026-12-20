@@ -1,0 +1,6 @@
+### A stop and the names of the lines that call at it, for lists of stops.
+class: StopSummary
+fields:
+  stop: BusStop
+  ### Public route names, e.g. `73` and `N73`, in route-number order.
+  lineNames: List<String>

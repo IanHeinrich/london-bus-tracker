@@ -1,0 +1,26 @@
+# Local WebSocket check. The same proxy rules as deploy/Caddyfile.tmpl, minus
+# TLS, the domain and Cloudflare (nothing local comes through it): plain HTTP on the container's port 80, which
+# deploy/local/compose.yaml publishes as http://localhost:8880/. Keep the
+# reverse_proxy block (with its X-Client-IP header), the `encode` exclusion and
+# the web app's Origin rule in step with the template, or the check stops testing what production runs.
+#
+# The upstream is the Serverpod dev server on the host, not a Compose service.
+{
+	# No certificates, no redirect to https, no ACME.
+	auto_https off
+}
+
+:80 {
+	@compressible not path /v1/websocket
+	encode @compressible zstd gzip
+
+	# As in the template, with a local web build's origin standing in for the
+	# web app's host.
+	@webApp expression {header.Origin} in ["http://localhost:8200"]
+	request_header @webApp -Origin
+
+	reverse_proxy host.docker.internal:8180 {
+		header_up X-Client-IP {client_ip}
+		stream_close_delay 10m
+	}
+}

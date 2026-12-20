@@ -1,0 +1,10 @@
+### The disruptions in force now on the lines asked about.
+class: LineStatuses
+fields:
+  ### The server's clock when this was sent.
+  serverTime: DateTime
+  ### When the server last fetched the statuses from TfL.
+  fetchedAt: DateTime
+  ### One entry per status in force that is not "Good Service"; empty when
+  ### every line asked about runs normally.
+  disruptions: List<LineDisruption>

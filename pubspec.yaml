@@ -1,0 +1,12 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.10.3'
+
+workspace:
+  - bustracker_core
+  - bustracker_client
+  - bustracker_server
+  - bustracker_flutter
+  - bustracker_lab

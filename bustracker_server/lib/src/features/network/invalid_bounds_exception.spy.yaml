@@ -1,0 +1,6 @@
+### A query the server refuses as malformed or too large: a viewport that is
+### inverted, out of range or larger than a phone screen could sensibly show,
+### or one naming more lines or stops than a call takes.
+exception: InvalidBoundsException
+fields:
+  message: String

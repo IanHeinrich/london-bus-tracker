@@ -1,0 +1,82 @@
+name: bustracker_flutter
+description: "London Bus Tracker, a live map of London's buses."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '^3.10.3'
+  flutter: '^3.38.4'
+
+resolution: workspace
+
+dependencies:
+  # The UI toolkit.
+  flutter:
+    sdk: flutter
+  # Path URLs on the web (/search rather than /#/search).
+  flutter_web_plugins:
+    sdk: flutter
+  # The Serverpod-generated protocol client for bustracker_server.
+  bustracker_client:
+    path: ../bustracker_client
+  # Shared geometry and the dead-reckoning blend (DisplayTrack, ClockSkew,
+  # simplifyRoute): the app animates buses with the same code the lab tests.
+  bustracker_core:
+    path: ../bustracker_core
+  # The full-screen map.
+  flutter_map: ^8.3.2
+  # The coordinate type flutter_map takes.
+  latlong2: ^0.10.1
+  # Flutter bindings for the client: the connectivity monitor and the
+  # emulator-aware localhost. Exact pin like every Serverpod package.
+  serverpod_flutter: 4.0.0-beta.4
+  # On-device storage: the rider's favourites (there are no accounts), the
+  # appearance setting, and route shapes cached by version.
+  shared_preferences: ^2.5.3
+  # MVVM views and view models, routes and the service locator.
+  stacked: ^3.5.0
+  # NavigationService, so view models navigate without a BuildContext.
+  stacked_services: ^1.6.0
+  # Device location for Nearby, foreground only, behind our
+  # LocationSource interface so tests never touch the plugin.
+  geolocator: ^14.0.1
+  # Opens the attribution screen's licence and data-source links in the
+  # browser.
+  url_launcher: ^6.3.3
+  # Browser APIs on the web build: the install prompt and whether the app
+  # runs installed. Already in the tree through the plugins.
+  web: ^1.1.1
+  # Fetches traffic-camera stills and clips from our own /cams route, where
+  # we need the Last-Modified header for the image's age. Already in the
+  # tree through serverpod_client.
+  http: ^1.6.0
+  # Plays the 10 s traffic-camera clips (ExoPlayer on Android, a <video>
+  # element on the web).
+  video_player: ^2.14.1
+
+dev_dependencies:
+  # Widget tests through whole screens.
+  flutter_test:
+    sdk: flutter
+  # The analyzer rules, tightened in analysis_options.yaml.
+  flutter_lints: ^6.0.0
+  # Runs the stacked generator. Not 2.16.2: that needs analyzer 14, and the
+  # workspace's `test` needs analyzer < 14.
+  build_runner: ^2.16.1
+  # Generates app.locator.dart and app.router.dart from lib/app/app.dart.
+  stacked_generator: ^2.0.4
+
+flutter:
+  uses-material-design: true
+  # Roboto from the Flutter SDK's material fonts (Apache License 2.0), so the
+  # web app needn't fetch it from Google's font service (privacy page).
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700

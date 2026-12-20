@@ -1,0 +1,44 @@
+# Files and directories created by pub
+.dart_tool/
+.packages
+build/
+
+# Pubspec overrides
+pubspec_overrides.yaml
+
+# Local-only server secrets. Production secrets come from SERVERPOD_PASSWORD_*
+# environment variables on the host.
+bustracker_server/config/passwords.yaml
+
+# Environment files
+.env
+.env.*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Serverpod Cloud CLI
+.scloud/
+
+# Assistant tooling is per-developer and stays out of the repo.
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.mcp.json
+.cursor/
+.cursorrules
+.windsurfrules
+.gemini/
+.codex/
+.agents/
+.dart_skills/
+.github/copilot-instructions.md
+.aider*
+
+# Local scratch notes
+.scratch/
+

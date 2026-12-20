@@ -1,0 +1,8 @@
+### What a search found: lines and stops, each empty when nothing matched.
+class: SearchResults
+fields:
+  ### Lines whose public name starts with the query, in route-number order.
+  lines: List<BusLine>
+  ### Stops matching the query, nearest the caller first when a position was
+  ### given, otherwise by name.
+  stops: List<StopSummary>

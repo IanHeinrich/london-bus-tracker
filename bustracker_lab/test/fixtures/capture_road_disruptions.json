@@ -1,0 +1,149 @@
+[
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadDisruption, Tfl.Api.Presentation.Entities",
+  "id": "TIMS-236361",
+  "url": "/Road/All/Disruption/TIMS-236361",
+  "point": "[-0.004133,51.506783]",
+  "severity": "Moderate",
+  "ordinal": 7,
+  "category": "Works",
+  "subCategory": "TfL works",
+  "comments": "[A102] Blackwall Tunnel (Southbound) at the junction of [A12] Blackwall Tunnel Northern Approach - The tunnel is closed southbound due to works, from 22:00 on Friday until 05:00 on the following Tuesday on the following dates: Friday 04 December to Tuesday 08 December, Friday 11 December to Tuesday 15 December.",
+  "currentUpdate": "Use an alternative route. Diverted traffic is flowing well. ",
+  "currentUpdateDateTime": "2026-12-12T23:20:56Z",
+  "corridorIds": [
+   "blackwall tunnel"
+  ],
+  "startDateTime": "2026-12-11T22:00:00Z",
+  "endDateTime": "2026-12-15T05:00:00Z",
+  "lastModifiedTime": "2026-12-12T23:20:57Z",
+  "levelOfInterest": "High",
+  "location": "[A102] BLACKWALL TUNNEL (E14 ,SE10 ) (Greenwich,Tower Hamlets)",
+  "status": "Active",
+  "geography": {
+   "type": "Point",
+   "coordinates": [
+    -0.004133,
+    51.506783
+   ],
+   "crs": {
+    "type": "name",
+    "properties": {
+     "name": "EPSG:4326"
+    }
+   }
+  },
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -0.0072960186,
+      51.5090736218
+     ],
+     [
+      -0.0072448706,
+      51.5089039548
+     ],
+     [
+      -0.0069830282,
+      51.5086114278
+     ],
+     [
+      -0.0048432194,
+      51.506598288
+     ],
+     [
+      -0.0072960186,
+      51.5090736218
+     ]
+    ]
+   ],
+   "crs": {
+    "type": "name",
+    "properties": {
+     "name": "EPSG:4326"
+    }
+   }
+  },
+  "streets": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.Street, Tfl.Api.Presentation.Entities",
+    "name": "[A102] BLACKWALL TUNNEL (E14 ,SE10)",
+    "closure": "Closed",
+    "directions": "Southbound",
+    "segments": [
+     {
+      "$type": "Tfl.Api.Presentation.Entities.StreetSegment, Tfl.Api.Presentation.Entities",
+      "toid": "0",
+      "lineString": "[[-0.005539,51.508073],[-0.005455,51.507999]]",
+      "sourceSystemId": 0
+     },
+     {
+      "$type": "Tfl.Api.Presentation.Entities.StreetSegment, Tfl.Api.Presentation.Entities",
+      "toid": "0",
+      "lineString": "[[-0.005187,51.507744],[-0.004595,51.507197]]",
+      "sourceSystemId": 0
+     }
+    ],
+    "sourceSystemId": 236361,
+    "sourceSystemKey": "TIMS"
+   }
+  ],
+  "isProvisional": false,
+  "hasClosures": false,
+  "roadDisruptionLines": [],
+  "roadDisruptionImpactAreas": [],
+  "recurringSchedules": [
+   {
+    "$type": "Tfl.Api.Presentation.Entities.RoadDisruptionSchedule, Tfl.Api.Presentation.Entities",
+    "startTime": "2026-12-11T22:00:00Z",
+    "endTime": "2026-12-15T05:00:00Z"
+   }
+  ]
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadDisruption, Tfl.Api.Presentation.Entities",
+  "id": "TIMS-230857",
+  "url": "/Road/All/Disruption/TIMS-230857",
+  "point": "[-0.174278,51.520091]",
+  "severity": "Serious",
+  "ordinal": 1,
+  "category": "Works",
+  "subCategory": "TfL works",
+  "comments": "[A40] Westway (Westbound) between [A5] Edgware Road and [A3220] Northern Roundabout  - [A40] Westway (Westbound) between [A5] Edgware Road and [A3220] Northern Roundabout is reduced to two lanes for infrastructure inspection works. ",
+  "currentUpdate": "Delays are possible. ",
+  "currentUpdateDateTime": "2026-12-12T21:53:38Z",
+  "corridorIds": [
+   "a40"
+  ],
+  "startDateTime": "2026-06-24T23:04:00Z",
+  "endDateTime": "2027-01-05T23:59:00Z",
+  "lastModifiedTime": "2026-12-12T21:53:44Z",
+  "levelOfInterest": "High",
+  "location": "[A40] WESTWAY (W2 ) (Westminster)",
+  "status": "Active Long Term",
+  "geography": {
+   "type": "Point",
+   "coordinates": [
+    -0.174278,
+    51.520091
+   ],
+   "crs": {
+    "type": "name",
+    "properties": {
+     "name": "EPSG:4326"
+    }
+   }
+  },
+  "isProvisional": false,
+  "hasClosures": false,
+  "roadDisruptionLines": [],
+  "roadDisruptionImpactAreas": [],
+  "recurringSchedules": []
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadDisruption, Tfl.Api.Presentation.Entities",
+  "category": "Works"
+ }
+]

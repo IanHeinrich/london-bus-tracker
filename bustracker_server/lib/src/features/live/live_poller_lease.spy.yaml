@@ -1,0 +1,17 @@
+### Which server instance may poll a live feed, until when.
+###
+### Renewed by the holder on every poll. Another instance takes it over only
+### once it has expired, so two instances never poll at once.
+class: LivePollerLease
+serverOnly: true
+table: live_poller_lease
+fields:
+  ### What is being polled, e.g. `bods-vehicles`.
+  name: String
+  ### The instance holding the lease.
+  holder: String
+  expiresAt: DateTime
+indexes:
+  live_poller_lease_name_idx:
+    fields: name
+    unique: true

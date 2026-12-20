@@ -1,0 +1,18 @@
+### A bus line's status from TfL that is in force now and is not
+### "Good Service", e.g. a diversion for works.
+class: LineDisruption
+fields:
+  ### The network line id, e.g. `73` or `n73`, as in `BusLine.lineId`.
+  lineId: String
+  ### The line's name as TfL shows it, e.g. `73` or `N73`.
+  lineName: String
+  ### TfL's severity text, e.g. `Special Service` or `Minor Delays`.
+  severity: String
+  ### TfL's explanation, trimmed to at most 1000 characters. Null when TfL
+  ### gives none.
+  reason: String?
+  ### Whether the reason says the line is diverted.
+  diverted: bool
+  ### When the status began and ends, when TfL says.
+  validFrom: DateTime?
+  validTo: DateTime?

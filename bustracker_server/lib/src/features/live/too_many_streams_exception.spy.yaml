@@ -1,0 +1,5 @@
+### A live stream the server refuses to open because too many are open
+### already. Try again later.
+exception: TooManyStreamsException
+fields:
+  message: String

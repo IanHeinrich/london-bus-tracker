@@ -1,0 +1,23 @@
+arrivals:
+  - atStop:
+  - nearbyArrivals:
+  - forBus:
+cameras:
+  - all:
+  - alongRoute:
+lineStatus:
+  - disruptions:
+live:
+  - lineVehicles:
+  - subscribe:
+network:
+  - lines:
+  - routeShape:
+  - stopsInBounds:
+  - stop:
+  - routeStops:
+  - stopSummaries:
+search:
+  - search:
+status:
+  - health:

@@ -1,0 +1,48 @@
+# This is the configuration file for your test environment.
+# All ports are set to zero in this file which makes the server find the next available port.
+# This is needed to enable running tests concurrently. To set up your server, you will
+# need to add the name of the database you are connecting to and the user name.
+# The password for the database is stored in the config/passwords.yaml.
+#
+# When running your server locally, the server ports are the same as the public
+# facing ports.
+
+# Configuration for the main API test server.
+apiServer:
+  port: 0
+  publicHost: localhost
+  publicPort: 0
+  publicScheme: http
+
+# Configuration for the Insights test server.
+insightsServer:
+  port: 0
+  publicHost: localhost
+  publicPort: 0
+  publicScheme: http
+
+
+# This is the database setup for your test server.
+database:
+  host: localhost
+  port: 9190
+  name: bustracker_test
+  user: postgres
+  # No `dataPath` on purpose, so this uses the postgres_test service in
+  # docker-compose.yaml rather than an embedded PostgreSQL. Serverpod
+  # 4.0.0-beta.4's embedded path fails `dart test` on both Windows and Linux
+  # CI. Restore this line once that is fixed upstream.
+  # Lowered from the default of 10 because `dart test` runs suite files in
+  # parallel and every `withServerpod` suite boots a pod with a pool of its
+  # own. Ten or more suites at ten connections each runs into a stock
+  # PostgreSQL's limit of 100, which arrives as `sorry, too many clients
+  # already` from whichever suites happened to start last. Four is more than
+  # a suite that runs one test at a time needs.
+  maxConnectionCount: 4
+
+
+sessionLogs:
+  persistentEnabled: true
+  # serverpod_logger_plus already writes each log line to stdout; Serverpod's
+  # own console copy would print every line twice.
+  consoleEnabled: false

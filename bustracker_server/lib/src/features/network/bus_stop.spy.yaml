@@ -1,0 +1,21 @@
+### One bus stop, shared by every line that calls at it.
+class: BusStop
+table: bus_stop
+fields:
+  ### The NaPTAN ATCO code, e.g. `490000235V`. Matches BODS `DestinationRef`.
+  naptanId: String
+  name: String
+  ### The letter on the stop flag, e.g. `V`, when it has one.
+  stopLetter: String?
+  ### TfL's "towards" text for the flag, when it has one.
+  towards: String?
+  lat: double
+  lon: double
+  ### When the row last changed. A refresh that finds nothing new leaves it.
+  updatedAt: DateTime
+indexes:
+  bus_stop_naptan_id_idx:
+    fields: naptanId
+    unique: true
+  bus_stop_lat_lon_idx:
+    fields: lat, lon
