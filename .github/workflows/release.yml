@@ -1,8 +1,5 @@
-# Build the server image and deploy it, on a pushed `v*` tag.
-#
-# One job, no test matrix: tool/check.sh is the gate and is run locally before
-# tagging (docs/deployment.md), so this spends minutes only on the image, the
-# web app build and the deploy. About 5 to 8 minutes a release.
+# Check the tag, then build the server image and the web app and deploy them, on
+# a pushed `v*` tag. Nothing is built or deployed unless checks.yml passes.
 name: Release
 
 on:
@@ -17,7 +14,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 # One release at a time, in order, and never cancelled in flight: a run stopped
 # between migrate and server-start leaves the schema ahead of the running code.
@@ -32,9 +28,19 @@ env:
   APP_NAME: bustracker
 
 jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/checks.yml
+    with:
+      ref: refs/tags/${{ inputs.tag || github.ref_name }}
+
   release:
     name: Build, push and deploy
+    needs: checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     timeout-minutes: 20
     env:
       TAG: ${{ inputs.tag || github.ref_name }}
@@ -113,7 +119,8 @@ jobs:
       - id: flutter
         run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
 
-      - uses: subosito/flutter-action@v2
+      # Pinned to a commit: this job holds the deploy key.
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           flutter-version: ${{ steps.flutter.outputs.version }}
           channel: stable

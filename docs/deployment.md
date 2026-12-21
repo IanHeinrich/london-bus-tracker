@@ -21,11 +21,12 @@ Postgres, defined in `deploy/compose.yaml`.
 
 ## Release flow
 
-1. Run `tool/check.sh` (or `tool\check.ps1`). There are no PR workflows, so
-   this is the only gate.
+1. Run `tool/check.sh` (or `tool\check.ps1`), or wait for the **Checks**
+   workflow to pass on `main`: it runs the same script on every pull request
+   and push.
 2. Tag the commit `vX.Y.Z` and push the tag.
-3. `.github/workflows/release.yml` then runs one job, with no tests (about 5
-   to 8 minutes):
+3. `.github/workflows/release.yml` runs the same checks on the tag, and stops
+   there if they fail. Otherwise its release job (about 5 to 8 minutes):
    1. checks the tag is `vX.Y.Z` and that the secrets below are set;
    2. builds `bustracker_server/Dockerfile` for `linux/amd64` with the repo
       root as context and pushes it to GHCR as

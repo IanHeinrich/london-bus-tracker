@@ -1,0 +1,70 @@
+# Runs tool/check.sh, the same script used locally, on pull requests, on pushes
+# to main, and before every release (release.yml calls this file). A check added
+# to the script is a check here too.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      ref:
+        description: What to check out. The commit that started the run if empty.
+        type: string
+        default: ""
+
+# Nothing here needs a secret or write access, so a fork's pull request can run
+# it safely.
+permissions:
+  contents: read
+
+# A newer push replaces the run before it, except on main and in a release.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Analyse, test and build the web app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+
+      - id: flutter
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: ${{ steps.flutter.outputs.version }}
+          channel: stable
+          cache: true
+
+      # Starts its own Postgres with Docker, and takes the test password from
+      # docker-compose.yaml.
+      - run: bash tool/check.sh
+
+  # tool/check.sh does not build the image, and an image that cannot resolve its
+  # packages otherwise shows only at a release. The release builds its own.
+  image:
+    name: Build the server image
+    if: ${{ inputs.ref == '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      # On main this also fills the layer cache the next release reads.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: bustracker_server/Dockerfile
+          push: false
+          platforms: linux/amd64
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
