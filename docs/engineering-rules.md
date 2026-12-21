@@ -72,7 +72,8 @@ one-line reason.
 - **Commit messages carry no tool attribution** of any kind: no
   co-author trailer, no "generated with" line. Commits carry the author's
   own git identity.
-- **Run `tool/check.sh` (or `tool\check.ps1`) before a release.** There are
-  no PR workflows, so this local script is the only gate: analyse every
-  package with `--fatal-infos`, then the core, server and app tests, then
-  build the web app.
+- **`tool/check.sh` (or `tool\check.ps1`) is the gate.** It analyses every
+  package with `--fatal-infos`, runs every package's tests and builds the web
+  app. The Checks workflow runs it on every pull request and push to `main`,
+  and a release deploys only if it passes. A new check goes in the script, so
+  local runs and GitHub never differ.
