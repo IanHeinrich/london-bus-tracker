@@ -111,6 +111,9 @@ services:
       - caddy_config:/config
     networks:
       - internal
+      # Shared with other services that use this Caddy. Only Caddy joins it, so
+      # they can't reach the server or the database.
+      - edge
     depends_on:
       - server
 
@@ -230,6 +233,9 @@ services:
 
 networks:
   internal:
+  # Made by deploy.sh when it is missing.
+  edge:
+    external: true
 
 volumes:
   caddy_data:

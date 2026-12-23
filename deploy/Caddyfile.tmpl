@@ -2,14 +2,21 @@
 # APP_DOMAIN placeholders are substituted by the release job (sed); do not
 # edit the generated copy on the host, it is overwritten on the next deploy.
 #
-# `server` is the Compose service name on this project's private network. With
-# one app per host there is no shared network and no name to collide with.
+# `server` is the Compose service name on this project's private network.
+# `forge-reports` is another service, reached over the shared `edge` network
+# (compose.yaml), which only Caddy joins from this side.
 #
 # deploy/local/Caddyfile carries the same proxy rules without TLS, for the
 # check in docs/streaming-check.md. Keep the two in step.
 {
 	# Where Let's Encrypt sends expiry warnings. Not a secret.
 	email ops@heinrich.dev
+
+	# Keeps visitors' addresses on the forge-reports site (below) out of
+	# Caddy's error log. The other sites still log their errors.
+	log default {
+		exclude http.log.error.forge_reports
+	}
 
 	# Cloudflare sits in front of every public name. Its edge connects from
 	# these published ranges (https://www.cloudflare.com/ips/, checked 12 Dec
@@ -169,6 +176,24 @@ media.APP_DOMAIN {
 # One address for the app: www goes to the plain domain.
 www.APP_DOMAIN {
 	redir https://APP_DOMAIN{uri} permanent
+}
+
+# A separate service that shares this Caddy. Caddy only passes requests on: when
+# the service is stopped this site answers 502 and the others are unaffected.
+#
+# Its DNS record is DNS-only, like the media host's, so the direct peer is the
+# visitor. If it is ever proxied, {remote_host} becomes Cloudflare's address and
+# every visitor shares one set of limits: use {client_ip} then.
+forge-reports.heinrich.dev {
+	log forge_reports {
+		output discard
+	}
+	request_body {
+		max_size 70MB
+	}
+	reverse_proxy forge-reports:8080 {
+		header_up X-Client-IP {remote_host}
+	}
 }
 
 # Nothing routes to 8081 or 8082. The Insights server is admin surface: it is
