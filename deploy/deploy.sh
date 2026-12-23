@@ -66,6 +66,13 @@ else
   echo "==> No earlier tag is running; a failed start cannot roll back"
 fi
 
+# The network Caddy shares with other services (compose.yaml).
+# Compose refuses to start Caddy when an external network is missing.
+if ! docker network inspect edge >/dev/null 2>&1; then
+  echo "==> Creating the shared network"
+  docker network create edge >/dev/null
+fi
+
 echo "==> Pulling $SERVER_IMAGE:$TAG"
 "${COMPOSE[@]}" pull --quiet
 

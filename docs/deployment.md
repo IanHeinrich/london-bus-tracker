@@ -229,6 +229,17 @@ together.
   no sign-in),
   and see buses move.
 
+## Other services behind Caddy
+
+Caddy holds ports 80 and 443, so another service on the host needs a site block
+in `deploy/Caddyfile.tmpl`. `forge-reports` is one. It has its own Compose
+project and is not part of a release here.
+
+- Caddy reaches it over the `edge` network, which `deploy.sh` makes when it is
+  missing. Nothing else in this stack joins that network.
+- When the service is stopped, its site answers 502 and the rest carries on.
+- To remove it, take out its site block and release.
+
 ## Host setup
 
 1. Install Docker Engine and the Compose plugin from
